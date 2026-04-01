@@ -1,0 +1,167 @@
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 font-['Outfit']">
+  
+  <!-- PROFESSIONAL PREMIUM MODAL -->
+  <div class="w-full max-w-[800px] h-full max-h-[95vh] bg-white rounded-[2rem] shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+    
+    <!-- HEADER -->
+    <div class="px-10 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">
+          {{ isEditMode ? 'Update Harvest Entry' : 'Register New Crop' }}
+        </h2>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-widest mt-1">FarmChainX Asset Management System</p>
+      </div>
+      <button (click)="closeModal()" class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-400 hover:bg-slate-900 hover:text-white transition-all flex items-center justify-center">✕</button>
+    </div>
+
+    <!-- SCROLLABLE BODY -->
+    <div class="flex-1 overflow-y-auto px-10 py-8 space-y-8 scroll-smooth scrollbar-hide">
+      
+      @if (error && !loading) {
+        <div class="p-4 bg-red-50 border border-red-100 rounded-xl flex items-center gap-3 animate-shake">
+          <span class="text-lg">⚠️</span>
+          <p class="text-[12px] font-bold text-red-600 flex-1">{{ error }}</p>
+          <button (click)="error=''" class="text-[10px] uppercase font-black text-red-400">Dimiss</button>
+        </div>
+      }
+
+      @if (success) {
+        <div class="py-12 text-center animate-reveal">
+          <div class="w-20 h-20 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl mx-auto shadow-xl mb-6">✓</div>
+          <h3 class="text-3xl font-bold text-slate-900 mb-2">Registration Complete</h3>
+          <p class="text-slate-500 font-medium mb-10">Your crop has been successfully added to the digital ledger.</p>
+          
+          <div class="max-w-[350px] mx-auto p-10 bg-slate-50 rounded-[2.5rem] border border-slate-100 mb-10 text-center">
+             <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + qrValue" class="w-32 h-32 mx-auto mb-6 rounded-2xl shadow-sm border border-white" />
+             <div class="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Traceability ID</div>
+             <div class="font-mono text-[13px] font-bold text-slate-700 bg-white py-2 px-4 rounded-xl border border-slate-100 inline-block">{{ generatedBatchId }}</div>
+          </div>
+
+          <div class="flex gap-4 max-w-sm mx-auto">
+             <button (click)="closeModal()" class="flex-1 py-4 bg-slate-900 text-white rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 transition-all">Back to Dashboard</button>
+             <button (click)="reset()" class="flex-1 py-4 bg-white border border-slate-200 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest transition-all">Add Another</button>
+          </div>
+        </div>
+      } @else {
+        <!-- FORM BODY -->
+        <div class="space-y-8 animate-fade-in">
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Crop Name</label>
+              <input type="text" [(ngModel)]="form.cropName" placeholder="Enter crop name" 
+                class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Crop Category</label>
+              <select [(ngModel)]="form.cropType" class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all appearance-none cursor-pointer">
+                <option value="">Select Category</option>
+                @for (t of cropTypes; track t) { <option [value]="t">{{ t }}</option> }
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Quantity (KG)</label>
+              <input type="number" [(ngModel)]="form.quantity" placeholder="0" class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Price per KG</label>
+              <div class="relative">
+                <span class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">₹</span>
+                <input type="number" [(ngModel)]="form.price" placeholder="0" class="w-full pl-10 pr-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all" />
+              </div>
+            </div>
+            <div class="col-span-2 lg:col-span-1">
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Harvest Stage</label>
+              <select [(ngModel)]="form.status" class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all cursor-pointer">
+                <option value="SOWED">Sowed</option>
+                <option value="GROWING">Growing</option>
+                <option value="HARVESTED">Harvested</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Sow Date</label>
+              <input type="date" [(ngModel)]="form.sowDate" class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Expected Harvest</label>
+              <input type="date" [(ngModel)]="form.expectedHarvestDate" class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 transition-all" />
+            </div>
+          </div>
+
+          <div>
+             <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Current Location (District, State, PIN)</label>
+             <div class="flex gap-3">
+                 <div class="relative flex-1 flex flex-col gap-2">
+                   <input type="text" [(ngModel)]="form.location" placeholder="Detecting location..." 
+                     [disabled]="gpsDetecting"
+                     [class.animate-pulse]="gpsDetecting"
+                     class="w-full px-6 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium text-slate-800 outline-none focus:bg-white focus:border-emerald-500 transition-all" />
+                   
+                   @if (form.coordinates || gpsDetecting) {
+                     <div class="flex items-center gap-2 px-6 py-2 bg-slate-50/50 border border-slate-100 rounded-lg animate-fade-in">
+                       <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest">GPS Points</span>
+                       <input type="text" [(ngModel)]="form.coordinates" readonly 
+                         class="bg-transparent border-none text-[11px] font-mono font-bold text-emerald-600 outline-none w-full" 
+                         placeholder="Wait for signal..." />
+                     </div>
+                   }
+                 </div>
+                 <button (click)="detectGPS()" 
+                   [disabled]="gpsDetecting"
+                   class="px-8 bg-slate-900 border border-slate-900 text-white rounded-xl font-bold text-[12px] tracking-wide hover:bg-emerald-600 hover:border-emerald-600 transition-all disabled:opacity-50 flex items-center gap-2">
+                   @if (gpsDetecting) { <div class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> }
+                   <span>Detect</span>
+                 </button>
+             </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-bold text-slate-600 mb-2.5">Crop Visual</label>
+            <div class="relative h-44 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden group hover:border-emerald-500 transition-all cursor-pointer">
+               @if (!previewUrl) {
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                   <div class="w-12 h-12 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition-transform">📸</div>
+                   <span class="text-[11px] font-bold text-slate-400">Click to upload photo</span>
+                </div>
+               } @else {
+                  <img [src]="previewUrl" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <button (click)="previewUrl=null; cropImage=null" class="bg-white text-red-500 px-6 py-2 rounded-lg font-bold text-[10px] tracking-widest shadow-xl">Replace Photo</button>
+                  </div>
+               }
+               <input type="file" (change)="onFileChange($event)" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- FOOTER -->
+    @if (!success) {
+      <div class="px-10 py-6 border-t border-slate-100 flex items-center justify-end gap-4 bg-white">
+        <button (click)="closeModal()" class="px-8 py-3.5 text-[12px] font-bold text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-wider">Cancel</button>
+        <button (click)="submit()" [disabled]="loading" class="px-12 py-3.5 bg-emerald-600 text-white rounded-xl font-bold uppercase text-[12px] tracking-widest shadow-lg shadow-emerald-500/20 hover:bg-slate-950 hover:-translate-y-0.5 transition-all flex items-center gap-4">
+          @if (loading) { <div class="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin"></div> <span>Syncing...</span> }
+          @else { <span>Commit Harvest</span> <span class="text-sm opacity-50">→</span> }
+        </button>
+      </div>
+    }
+  </div>
+
+  <style>
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .animate-shake { animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+  </style>
+</div>

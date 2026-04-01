@@ -1,0 +1,133 @@
+<div class="report-container p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+        <lucide-icon name="bar-chart-3" class="text-emerald-600"></lucide-icon>
+        Analytics & Insights
+      </h2>
+      <p class="text-slate-500">Visualize your performance and download detailed reports.</p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button (click)="refresh()" [disabled]="loading"
+        class="p-2 bg-white rounded-lg border border-slate-100 hover:border-emerald-200 transition-all text-slate-400 hover:text-emerald-600 disabled:opacity-50">
+        <lucide-icon name="refresh-cw" size="18" [class.animate-spin]="loading"></lucide-icon>
+      </button>
+      <button 
+        (click)="downloadExcel()"
+        class="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-lg hover:bg-emerald-100 transition-all font-medium border border-emerald-100"
+      >
+        <lucide-icon name="file-spreadsheet" size="18"></lucide-icon>
+        Excel
+      </button>
+      <button 
+        (click)="downloadPdf()"
+        class="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-all font-medium"
+      >
+        <lucide-icon name="download" size="18"></lucide-icon>
+        PDF Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex flex-col items-center justify-center py-20">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500"></div>
+    <p class="mt-4 text-slate-500 font-medium">Analyzing data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="bg-red-50 border border-red-100 text-red-700 p-4 rounded-xl flex items-center gap-3">
+    <lucide-icon name="alert-circle"></lucide-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!loading && !error && reportData" class="space-y-8">
+    
+    <!-- Metrics Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- DEDICATED EARNINGS CARD (Distributor/Admin Only) -->
+      <div *ngIf="role === 'DISTRIBUTOR' || role === 'ADMIN'" 
+           class="p-6 bg-emerald-600 rounded-[2rem] shadow-lg shadow-emerald-500/20 text-white relative overflow-hidden group hover:scale-105 transition-transform duration-500">
+         <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all"></div>
+         <p class="text-[10px] font-black uppercase tracking-widest mb-2 opacity-80">Total Commissions Earned</p>
+         <div class="flex items-end gap-2">
+           <span class="text-3xl font-black tracking-tighter">₹{{ (reportData.keyMetrics['distributorProfit'] || reportData.keyMetrics['totalEarnings'] || 0) | number:'1.0-0' }}</span>
+           <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-lg mb-1 font-bold">+20 per delivery</span>
+         </div>
+         <lucide-icon name="banknote" class="absolute top-4 right-4 opacity-20" size="32"></lucide-icon>
+      </div>
+
+      <div *ngFor="let metric of reportData.keyMetrics | keyvalue" 
+           [class.hidden]="metric.key === 'distributorProfit' || metric.key === 'totalEarnings'"
+           class="p-6 bg-white rounded-[2rem] border border-slate-100 shadow-sm hover:border-emerald-200 transition-all group overflow-hidden">
+        <p class="text-sm font-medium text-slate-500 uppercase tracking-wider">
+          {{ metric.key.replace('total', '').replace(/([A-Z])/g, ' $1').trim() }}
+        </p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">
+          <ng-container [ngSwitch]="metric.key">
+            <span *ngSwitchCase="'totalRevenue'">₹{{ metric.value | number:'1.0-0' }}</span>
+            <span *ngSwitchCase="'totalSpent'">₹{{ metric.value | number:'1.0-0' }}</span>
+            <span *ngSwitchCase="'totalPlatformRevenue'">₹{{ metric.value | number:'1.0-0' }}</span>
+            <span *ngSwitchCase="'avgProfitPerSale'">₹{{ metric.value | number:'1.0-0' }}</span>
+            <span *ngSwitchCase="'distributorProfit'">₹{{ metric.value | number:'1.0-0' }}</span>
+            <span *ngSwitchDefault>{{ metric.value }}</span>
+          </ng-container>
+        </p>
+      </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <div *ngFor="let chart of reportData.charts" class="h-[400px] p-6 bg-slate-50 rounded-2xl border border-slate-100">
+        <canvas baseChart
+          [type]="chart.type"
+          [data]="getChartConfig(chart).data"
+          [options]="getChartConfig(chart).options">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- RECENT TRANSACTIONS (Specific for Distributor Audit Logs) -->
+    <div *ngIf="role === 'DISTRIBUTOR' && recentTransactions().length > 0" class="animate-slide-up">
+      <h3 class="text-xl font-black text-slate-800 uppercase tracking-widest mb-6 flex items-center gap-2">
+        <lucide-icon name="history" class="text-emerald-600"></lucide-icon>
+        Recent Audit History
+      </h3>
+      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-100">
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Crop</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Destination</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Status</th>
+              <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50">
+            <tr *ngFor="let order of recentTransactions()" class="hover:bg-slate-50/50 transition-all cursor-pointer" (click)="goToTrace(order.batchId || order.cropBatchId || order.id)">
+              <td class="px-6 py-4 text-xs font-bold text-slate-500">{{ order.createdAt | date:'shortDate' }}</td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <img [src]="getImageUrl(order)" class="w-8 h-8 rounded-lg object-cover shadow-sm">
+                  <span class="text-xs font-black text-slate-800 uppercase tracking-tight">{{ order.cropName }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-xs font-bold text-slate-600 truncate max-w-[150px]">{{ order.destinationCity || order.deliveryAddress }}</td>
+              <td class="px-6 py-4 text-center">
+                <span class="px-3 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-full text-[8px] font-black uppercase tracking-widest">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right text-xs font-black text-slate-900">₹{{ order.totalAmount | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

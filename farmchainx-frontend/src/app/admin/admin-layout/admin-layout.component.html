@@ -1,0 +1,47 @@
+<div class="layout-root" [class.collapsed]="isSidebarCollapsed()" [class.mobile-open]="isMobileMenuOpen()">
+  
+  <!-- OVERLAY FOR MOBILE -->
+  <div class="mobile-overlay" *ngIf="isMobileMenuOpen()" (click)="closeMobileMenu()"></div>
+
+  <!-- LEFT SIDEBAR -->
+  <app-sidebar class="admin-sidebar" (click)="closeMobileMenu()"></app-sidebar>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    
+    <!-- RESPONSIVE HEADER -->
+    <header class="top-bar">
+      <div class="header-inner">
+        <div class="header-left">
+          <!-- MOBILE HAMBURGER -->
+          <button class="menu-toggle lg:hidden" (click)="toggleMobileMenu()">
+            <lucide-icon [name]="isMobileMenuOpen() ? 'x' : 'menu'" class="w-6 h-6"></lucide-icon>
+          </button>
+          
+          <!-- BREADCRUMB (HIDDEN ON VERY SMALL MOBILE) -->
+          <div class="breadcrumb hidden sm:flex">
+            <span class="text-slate-400">Admin</span>
+            <lucide-icon name="chevron-right" class="w-3 h-3 text-slate-300"></lucide-icon>
+            <span class="text-slate-900 font-bold">Node Control</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-actions">
+            <app-notification-bell></app-notification-bell>
+            <div class="user-pill sm:flex hidden" (click)="logout()">
+               <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+               <span class="text-xs font-bold text-slate-700">Sync Master</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT VIEW (SCROLLABLE) -->
+    <main class="content-view custom-scrollbar">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

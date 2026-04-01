@@ -1,0 +1,629 @@
+<div class="min-h-screen bg-gradient-to-b from-green-50 to-white p-4">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-6 border border-green-200 relative overflow-hidden">
+      
+      <!-- Navigation Buttons -->
+      <div class="absolute top-4 right-4 flex items-center gap-2">
+        <a routerLink="/farmer/dashboard"
+          class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-all flex items-center gap-2 text-xs font-bold">
+          <span>🏠</span> Dashboard
+        </a>
+        <button (click)="goBack()"
+          class="p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition-all text-xs font-bold px-4">
+          ✕ Close
+        </button>
+      </div>
+
+      <!-- Title Section -->
+      <div class="flex items-center gap-4 mb-4">
+        <div class="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-4 rounded-xl shadow-lg">
+          <span class="text-3xl">🤖</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Kisan AI Assistant</h1>
+          <p class="text-gray-600 hidden md:block">Real AI-powered farming guide with prices, techniques & expert advice</p>
+        </div>
+      </div>
+
+      <!-- AI Status Badge -->
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <div class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-full border border-green-200">
+          <span class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-green-700">Powered by Groq AI</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full border border-blue-200">
+          <span>📍</span>
+          <span class="text-sm font-medium text-blue-700">GPS Location Support</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-orange-50 rounded-full border border-orange-200">
+          <span>🌡️</span>
+          <span class="text-sm font-medium text-orange-700">Live Weather Data</span>
+        </div>
+      </div>
+
+      <!-- ==================== FORM SECTION ==================== -->
+      <div id="farming-form" class="bg-white rounded-2xl shadow-xl p-6 mb-6 border border-emerald-200">
+        
+        <!-- Form Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="bg-emerald-100 text-emerald-700 p-3 rounded-lg">
+              <span class="text-2xl">🚜</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">Comprehensive Farming Analysis</h2>
+              <p class="text-sm text-gray-600">Get farming guide, market prices, and sowing suitability in one click</p>
+            </div>
+          </div>
+
+          <!-- GPS Detection Button (Primary Action) -->
+          <button 
+            type="button"
+            (click)="detectAllEnvironmentFactors()"
+            [disabled]="gpsLoading || !isGPSSupported"
+            class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 shadow-lg"
+            [ngClass]="gpsLoading 
+              ? 'bg-amber-100 text-amber-700 border-2 border-amber-300 cursor-wait' 
+              : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-xl hover:scale-105 active:scale-95'">
+            
+            <!-- Loading Spinner -->
+            <span *ngIf="gpsLoading" class="w-5 h-5 border-2 border-amber-400/30 border-t-amber-600 rounded-full animate-spin"></span>
+            
+            <!-- GPS Icon -->
+            <span *ngIf="!gpsLoading" class="text-lg">📍</span>
+            
+            {{ gpsLoading ? 'Detecting Location...' : 'Auto-Detect My Location' }}
+          </button>
+        </div>
+
+        <!-- GPS Status Messages -->
+        <div *ngIf="gpsSuccess" class="mb-4 p-4 bg-green-50 border border-green-200 rounded-xl flex items-center gap-3 animate-slide-down">
+          <span class="text-2xl">✅</span>
+          <div>
+            <p class="font-bold text-green-800">{{ gpsSuccess }}</p>
+            <p *ngIf="gpsCoords" class="text-xs text-green-600 mt-1">Coordinates: {{ gpsCoords }}</p>
+          </div>
+        </div>
+
+        <div *ngIf="gpsError" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 animate-slide-down">
+          <span class="text-2xl">⚠️</span>
+          <div>
+            <p class="font-bold text-red-800">{{ gpsError }}</p>
+            <p class="text-xs text-red-600 mt-1">You can still enter your location manually below.</p>
+          </div>
+        </div>
+
+        <!-- Main Form -->
+        <form [formGroup]="farmingForm" (ngSubmit)="onSubmit()">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+
+            <!-- Crop Name -->
+            <div class="lg:col-span-2 space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-2">
+                🌾 Crop Name <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                formControlName="cropName" 
+                placeholder="e.g. Rice, Wheat, Tomato"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-50 focus:outline-none font-medium text-gray-800 transition-all"
+                [ngClass]="{'border-red-300 bg-red-50': farmingForm.get('cropName')?.invalid && farmingForm.get('cropName')?.touched}">
+            </div>
+
+            <!-- State with GPS indicator -->
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-2">
+                🏛️ State <span class="text-red-500">*</span>
+                <span *ngIf="gpsSuccess && farmingForm.get('state')?.value" class="text-green-500 text-[10px]">● GPS</span>
+              </label>
+              <div class="relative">
+                <input 
+                  type="text" 
+                  formControlName="state" 
+                  placeholder="e.g. Maharashtra"
+                  class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-50 focus:outline-none text-sm transition-all"
+                  [ngClass]="{'border-green-400 bg-green-50': gpsSuccess && farmingForm.get('state')?.value}">
+              </div>
+            </div>
+
+            <!-- District with GPS indicator -->
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-2">
+                📍 District <span class="text-red-500">*</span>
+                <span *ngIf="gpsSuccess && farmingForm.get('district')?.value" class="text-green-500 text-[10px]">● GPS</span>
+              </label>
+              <input 
+                type="text" 
+                formControlName="district" 
+                placeholder="e.g. Pune"
+                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-50 focus:outline-none text-sm transition-all"
+                [ngClass]="{'border-green-400 bg-green-50': gpsSuccess && farmingForm.get('district')?.value}">
+            </div>
+
+            <!-- Soil Type with auto-detect button -->
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-2">
+                🌱 Soil Type <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <input 
+                  type="text" 
+                  formControlName="soilType" 
+                  placeholder="e.g. Black Soil"
+                  class="w-full px-4 py-3 pr-20 border border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-50 focus:outline-none text-sm">
+                <button 
+                  type="button" 
+                  (click)="detectSoilType()"
+                  [disabled]="!farmingForm.get('state')?.value"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[10px] font-bold rounded-lg transition-all"
+                  [ngClass]="farmingForm.get('state')?.value 
+                    ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' 
+                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'">
+                  Auto
+                </button>
+              </div>
+            </div>
+
+            <!-- Temperature with live indicator -->
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide flex items-center gap-2">
+                🌡️ Temperature (°C) <span class="text-red-500">*</span>
+                <span *ngIf="tempDetected" class="text-blue-500 text-[10px] animate-pulse">● LIVE</span>
+              </label>
+              <div class="relative">
+                <input 
+                  type="number" 
+                  formControlName="temp" 
+                  placeholder="e.g. 30"
+                  class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-50 focus:outline-none text-sm"
+                  [ngClass]="{'border-blue-400 bg-blue-50': tempDetected}">
+                <span *ngIf="tempLoading" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin"></span>
+              </div>
+            </div>
+
+            <!-- Season -->
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-gray-500 uppercase tracking-wide">🗓️ Season</label>
+              <select 
+                formControlName="season"
+                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-50 focus:outline-none text-sm bg-white">
+                <option value="Kharif (Monsoon)">Kharif (Monsoon) - Jun to Oct</option>
+                <option value="Rabi (Winter)">Rabi (Winter) - Nov to Mar</option>
+                <option value="Zaid (Summer)">Zaid (Summer) - Mar to Jun</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="lg:col-span-2 flex items-end gap-3">
+              <button 
+                type="submit" 
+                [disabled]="farmingForm.invalid || loading"
+                class="flex-1 h-[50px] bg-gradient-to-r from-emerald-600 to-green-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-emerald-200 active:scale-95 transition-all text-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none">
+                <span *ngIf="loading" class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></span>
+                {{ loading ? 'Analyzing...' : '🚀 Analyze Crop & Market' }}
+              </button>
+              
+              <button 
+                type="button"
+                (click)="clearForm()"
+                class="h-[50px] px-4 bg-gray-100 text-gray-600 font-bold rounded-xl hover:bg-gray-200 transition-all flex items-center justify-center">
+                🗑️
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="error" class="p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 mb-4 flex items-center gap-2">
+            <span class="text-xl">⚠️</span>
+            <span>{{ error }}</span>
+          </div>
+
+          <!-- Helper Text -->
+          <div class="text-center">
+            <p class="text-xs text-gray-400">
+              💡 <strong>Tip:</strong> Click "Auto-Detect My Location" for accurate weather and soil recommendations
+            </p>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ==================== POPULAR CROPS ==================== -->
+      <div class="mb-6">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
+          <span>🌾</span> Quick Select Popular Crops
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <button 
+            *ngFor="let crop of popularCrops"
+            type="button"
+            (click)="selectCrop(crop.name)"
+            class="flex items-center gap-2 px-4 py-2 rounded-full border-2 border-gray-200 hover:border-emerald-400 hover:bg-emerald-50 transition-all text-sm font-medium"
+            [ngClass]="{'border-emerald-500 bg-emerald-50': farmingForm.get('cropName')?.value === crop.name}">
+            <span>{{ crop.icon }}</span>
+            {{ crop.name }}
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== SUITABILITY RESULT ==================== -->
+      <div *ngIf="suitabilityResult" class="mt-8 p-6 rounded-xl border-2 animate-slide-up"
+        [ngClass]="suitabilityResult.sowingStatus === 'GOOD_TO_SOW' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+          <div class="flex-1">
+            
+            <!-- Status Header -->
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-3xl">{{ suitabilityResult.sowingStatus === 'GOOD_TO_SOW' ? '✅' : '⚠️' }}</span>
+              <h3 class="text-xl font-extrabold uppercase tracking-wider"
+                [ngClass]="suitabilityResult.sowingStatus === 'GOOD_TO_SOW' ? 'text-green-800' : 'text-red-800'">
+                {{ suitabilityResult.sowingStatus.replace('_', ' ') }}
+              </h3>
+            </div>
+            
+            <p class="text-gray-700 font-medium mb-4">{{ suitabilityResult.sowingReason }}</p>
+
+            <!-- Environmental Data Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+              
+              <!-- AI District Estimation -->
+              <div class="bg-indigo-50/50 p-4 rounded-lg shadow-sm border border-indigo-100">
+                <span class="text-xs font-bold text-indigo-500 uppercase block mb-2">📍 AI District Estimation</span>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Temperature:</span>
+                    <span class="text-sm font-bold text-gray-800">{{ suitabilityResult.estimatedCurrentTemp }}</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Season:</span>
+                    <span class="text-sm font-bold text-gray-800">{{ suitabilityResult.estimatedCurrentSeason }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ideal Conditions -->
+              <div class="bg-white/50 p-4 rounded-lg shadow-sm border border-gray-100">
+                <span class="text-xs font-bold text-gray-500 uppercase block mb-2">🎯 Ideal for {{ suitabilityResult.bestCrop || 'Crop' }}</span>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Target Temp:</span>
+                    <span class="text-sm font-bold text-gray-800">{{ suitabilityResult.idealTemperature }}</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Target Season:</span>
+                    <span class="text-sm font-bold text-gray-800">{{ suitabilityResult.idealSeason }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Market Outlook -->
+              <div class="bg-white/50 p-4 rounded-lg shadow-sm border border-gray-100">
+                <span class="text-xs font-bold text-gray-500 uppercase block mb-2">💰 Market Outlook</span>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Price:</span>
+                    <span class="text-sm font-bold text-emerald-700">{{ suitabilityResult.expectedPrice }}</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs text-gray-500">Outlook:</span>
+                    <span class="text-sm font-bold text-emerald-700">{{ suitabilityResult.marketOutlook || 'Stable' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Best Crop Suggestion -->
+            <div *ngIf="suitabilityResult.bestCropSuggestion"
+              class="mt-4 p-4 bg-gradient-to-r from-emerald-600 to-green-600 rounded-xl text-white shadow-lg">
+              <div class="text-xs font-bold uppercase opacity-80 mb-1">
+                🌟 AI Best Suggestion for {{ suitabilityResult.districtUsed || 'your area' }}
+              </div>
+              <div class="text-xl font-black flex items-center gap-2">
+                <span>🏆</span>
+                {{ suitabilityResult.bestCropSuggestion }}
+              </div>
+            </div>
+
+            <!-- Financial Insights -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                <h4 class="text-sm font-extrabold text-blue-900 uppercase tracking-tighter mb-2">💰 Financial Outlook</h4>
+                <p class="text-sm text-blue-800 leading-relaxed">{{ suitabilityResult.financialOutlook }}</p>
+              </div>
+              <div class="bg-emerald-50/50 p-4 rounded-lg border border-emerald-100">
+                <h4 class="text-sm font-extrabold text-emerald-900 uppercase tracking-tighter mb-2">📊 Profit Analysis</h4>
+                <p class="text-sm text-emerald-800 leading-relaxed">{{ suitabilityResult.profitAnalysis }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Panel -->
+          <div class="w-full md:w-64 space-y-4">
+            
+            <!-- Better Alternatives -->
+            <div *ngIf="suitabilityResult.recommendedCrops?.length"
+              class="bg-white/80 p-4 rounded-lg shadow-sm border border-emerald-100">
+              <h4 class="text-sm font-bold text-gray-800 mb-3">🔄 Better Alternatives:</h4>
+              <div class="flex flex-wrap gap-2">
+                <button 
+                  *ngFor="let crop of suitabilityResult.recommendedCrops"
+                  (click)="selectCrop(crop)"
+                  class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold hover:bg-emerald-200 transition-all cursor-pointer">
+                  {{ crop }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Risk Factors -->
+            <div *ngIf="suitabilityResult.riskFactors?.length"
+              class="bg-red-100/50 p-4 rounded-lg border border-red-200">
+              <h4 class="text-sm font-bold text-red-800 mb-3">⚠️ Risks Detected:</h4>
+              <ul class="text-xs text-red-700 space-y-2 list-none">
+                <li *ngFor="let risk of suitabilityResult.riskFactors" class="flex items-start gap-2">
+                  <span class="text-red-500 mt-0.5">•</span>
+                  <span>{{ risk }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Reasoning -->
+        <div class="mt-6 pt-4 border-t border-gray-200">
+          <p class="text-sm text-gray-600 font-medium leading-relaxed">
+            <span class="font-bold uppercase text-xs text-gray-500">🤖 AI Reasoning:</span>
+            <span class="italic ml-2">{{ suitabilityResult.reason }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LOADING STATE ==================== -->
+    <div *ngIf="loading" class="bg-white rounded-2xl shadow-xl p-8 text-center mb-6 animate-pulse">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-green-600"></div>
+      </div>
+      <p class="text-lg font-bold text-gray-700">Asking AI for comprehensive farming guide...</p>
+      <p class="text-sm text-gray-500 mt-2">Fetching season info, current prices, growing techniques & expert advice</p>
+      <div class="flex items-center justify-center gap-2 mt-4">
+        <div class="w-2 h-2 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+        <div class="w-2 h-2 bg-green-500 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+        <div class="w-2 h-2 bg-green-500 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+      </div>
+    </div>
+
+    <!-- ==================== GUIDE RESULTS ==================== -->
+    <div *ngIf="guide" class="space-y-6 animate-slide-up">
+
+      <!-- Guide Header -->
+      <div class="bg-gradient-to-r from-green-100 to-emerald-100 rounded-2xl p-6 border border-green-300">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+              <span class="text-3xl">🌾</span>
+              {{ guide.data.crop_name || guide.cropName }}
+            </h2>
+            <div class="mt-2 flex flex-wrap items-center gap-3">
+              <span [class]="guide.success ? 'bg-green-600 text-white' : 'bg-blue-600 text-white'"
+                class="px-4 py-1 rounded-full text-sm font-medium">
+                {{ guide.success ? '🤖 Live AI Guide' : '📚 Farming Database' }}
+              </span>
+              <span class="text-gray-600 text-sm">{{ guide.message }}</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-gray-500 uppercase tracking-wide">AI Response</div>
+            <div class="font-bold text-gray-900">{{ guide.timestamp | date:'shortTime' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-4 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+          <div class="text-xs text-gray-500 uppercase tracking-wide">🗓️ Best Season</div>
+          <div class="text-lg font-bold text-gray-900 mt-1">{{ guide.data.best_season || 'Check AI' }}</div>
+          <div class="text-sm text-gray-600 mt-1">{{ guide.data.planting_time || '' }}</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+          <div class="text-xs text-gray-500 uppercase tracking-wide">⏱️ Growth Duration</div>
+          <div class="text-lg font-bold text-gray-900 mt-1">{{ guide.data.growth_duration || 'Varies' }}</div>
+          <div class="text-sm text-gray-600 mt-1">Harvest: {{ guide.data.harvest_time || '' }}</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+          <div class="text-xs text-gray-500 uppercase tracking-wide">📦 Expected Yield</div>
+          <div class="text-lg font-bold text-gray-900 mt-1">{{ guide.data.yield_per_acre || 'Check details' }}</div>
+          <div class="text-sm text-gray-600 mt-1">per acre</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 shadow-lg border border-emerald-200 bg-emerald-50 hover:shadow-xl transition-all">
+          <div class="text-xs text-emerald-600 uppercase tracking-wide">💰 Market Price</div>
+          <div class="text-lg font-bold text-emerald-700 mt-1">{{ guide.data.current_market_price || 'Varies' }}</div>
+          <div class="text-sm text-emerald-600 mt-1">Current rate</div>
+        </div>
+      </div>
+
+      <!-- Main Information Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left Column: Soil & Water + Fertilizer -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-xl p-5 shadow-lg border border-gray-100">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-green-100 p-2 rounded-lg">🌱</span>
+              Soil & Water Management
+            </h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <span class="text-sm text-gray-500">Soil Type</span>
+                <span class="font-medium text-right max-w-[60%]">{{ guide.data.soil_type || 'Info N/A' }}</span>
+              </div>
+              <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <span class="text-sm text-gray-500">Soil pH</span>
+                <span class="font-medium">{{ guide.data.soil_ph || '6.0-7.0' }}</span>
+              </div>
+              <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <span class="text-sm text-gray-500">Water Need</span>
+                <span class="font-medium text-right max-w-[60%]">{{ guide.data.water_requirement || 'Regular' }}</span>
+              </div>
+              <div class="flex justify-between items-start">
+                <span class="text-sm text-gray-500">Irrigation</span>
+                <span class="font-medium text-right max-w-[60%]">{{ guide.data.irrigation_method || 'Drip' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="guide.data.fertilizer_schedule" class="bg-white rounded-xl p-5 shadow-lg border border-gray-100">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-amber-100 p-2 rounded-lg">🧪</span>
+              Fertilizer Schedule
+            </h3>
+            <div class="space-y-4">
+              <div class="border-b border-gray-100 pb-3">
+                <span class="text-xs text-gray-500 uppercase">Basal Application</span>
+                <p class="font-medium mt-1">{{ guide.data.fertilizer_schedule.basal || 'At planting' }}</p>
+              </div>
+              <div class="border-b border-gray-100 pb-3">
+                <span class="text-xs text-gray-500 uppercase">Top Dressing</span>
+                <p class="font-medium mt-1">{{ guide.data.fertilizer_schedule.top_dressing || 'During growth' }}</p>
+              </div>
+              <div>
+                <span class="text-xs text-gray-500 uppercase">NPK Ratio</span>
+                <p class="font-medium mt-1">{{ guide.data.fertilizer_schedule.npk_ratio || 'Based on test' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Column: Pest Management + Techniques -->
+        <div class="space-y-6">
+          <div *ngIf="guide.data.pest_management" class="bg-white rounded-xl p-5 shadow-lg border border-gray-100">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-red-100 p-2 rounded-lg">🐛</span>
+              Pest & Disease Control
+            </h3>
+            <div class="space-y-4">
+              <div class="border-b border-gray-100 pb-3">
+                <span class="text-xs text-gray-500 uppercase">Common Pests</span>
+                <p class="font-medium mt-1">{{ guide.data.pest_management.common_pests || 'Monitor regularly' }}</p>
+              </div>
+              <div class="border-b border-gray-100 pb-3">
+                <span class="text-xs text-gray-500 uppercase">Pesticides</span>
+                <p class="font-medium mt-1">{{ guide.data.pest_management.pesticides || 'Use as needed' }}</p>
+              </div>
+              <div class="border-b border-gray-100 pb-3">
+                <span class="text-xs text-gray-500 uppercase">Insecticides</span>
+                <p class="font-medium mt-1">{{ guide.data.pest_management.insecticides || 'Neem-based' }}</p>
+              </div>
+              <div>
+                <span class="text-xs text-gray-500 uppercase">Organic Control</span>
+                <p class="font-medium mt-1">{{ guide.data.pest_management.organic_control || 'IPM' }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 shadow-lg border border-gray-100">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-blue-100 p-2 rounded-lg">🚜</span>
+              Growing Techniques
+            </h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <span class="text-sm text-gray-500">Spacing</span>
+                <span class="font-medium text-right max-w-[60%]">{{ guide.data.spacing || 'As needed' }}</span>
+              </div>
+              <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+                <span class="text-sm text-gray-500">Seed Rate</span>
+                <span class="font-medium text-right max-w-[60%]">{{ guide.data.seed_rate || 'Quality seeds' }}</span>
+              </div>
+              <div class="text-gray-700 text-sm leading-relaxed">
+                {{ guide.data.growing_techniques || 'Follow best agricultural practices' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Economics + Tips + Support -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-xl p-5 shadow-lg border border-emerald-200">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-emerald-100 p-2 rounded-lg">💰</span>
+              Economics (Per Acre)
+            </h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <span class="text-gray-600">Cost of Cultivation</span>
+                <span class="font-bold">{{ guide.data.cost_of_cultivation || 'Varies' }}</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <span class="text-gray-600">Expected Profit</span>
+                <span class="font-bold text-green-700">{{ guide.data.expected_profit || 'Market dependent' }}</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-600">Market Price</span>
+                <span class="font-bold text-emerald-700">{{ guide.data.current_market_price || 'Check mandi' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="guide.data.expert_tips"
+            class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-5 shadow-lg border border-green-200">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-yellow-100 p-2 rounded-lg">💡</span>
+              Expert Tips from AI
+            </h3>
+            <ul class="space-y-3">
+              <li *ngFor="let tip of (guide.data.expert_tips | slice:0:4)" class="flex items-start gap-2">
+                <span class="text-green-600 mt-1 text-lg">✓</span>
+                <span class="text-gray-700 text-sm leading-relaxed">{{ tip }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-blue-50 rounded-xl p-5 shadow-lg border border-blue-200">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span class="bg-blue-100 p-2 rounded-lg">📞</span>
+              Support & Schemes
+            </h3>
+            <div class="space-y-3">
+              <p class="text-gray-700 text-sm">{{ guide.data.government_schemes || 'PM-KISAN, Soil Health Card' }}</p>
+              <p class="font-bold text-blue-800">{{ guide.data.contact_help || 'Contact local KVK' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raw AI Response -->
+      <div *ngIf="guide.success" class="mt-6">
+        <details class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+          <summary class="font-medium text-gray-700 cursor-pointer hover:text-emerald-600 transition-colors">
+            📊 View Raw AI Response Data
+          </summary>
+          <pre class="mt-3 text-xs text-gray-600 overflow-auto max-h-60 p-4 bg-white rounded-lg border">{{ guide.data | json }}</pre>
+        </details>
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <div class="text-center py-8 border-t border-gray-200 mt-8">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="text-2xl">🌾</span>
+        <p class="text-sm font-bold text-gray-700">Kisan AI Assistant</p>
+      </div>
+      <p class="text-sm text-gray-600">
+        Powered by Groq AI • GPS Location Detection • Live Weather Data
+      </p>
+      <p class="text-xs text-gray-500 mt-2">
+        ⚠️ AI responses are for guidance only. Always verify with local agricultural authorities.
+      </p>
+    </div>
+
+  </div>
+</div>

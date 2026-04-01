@@ -1,0 +1,12 @@
+Table: orders
+Columns: orderId, batchId, cancelReason, cancelledAt, consumerId, contactNumber, createdAt, deliveredAt, deliveryAddress, distributorId, distributorProfit, expectedDelivery, farmerProfit, inTransitAt, listingId, pricePerKg, quantity, status, totalAmount, transitLocation, updatedAt, warehouseAt, warehouseLocation, trackingNumber, batch_id, cancel_reason, cancelled_at, consumer_id, contact_number, created_at, delivered_at, delivery_address, distributor_id, distributor_profit, expected_delivery, farmer_profit, in_transit_at, listing_id, price_per_kg, total_amount, tracking_number, transit_location, updated_at, warehouse_at, warehouse_location, distributor_status, farmer_payment_status, payment_method, payment_status, order_status
+
+Table: listings
+Columns: listing_id, batch_id, created_at, crop_id, crop_image_url, distributor_id, distributorProfit, farmer_id, farmerProfit, marketPrice, price, quantity, status, updated_at, distributor_profit, farmer_profit, market_price
+
+Table: crops
+Columns: crop_id, actual_harvest_date, actual_yield, ai_confidence_score, batch_id, is_blocked, created_at, crop_image_url, crop_name, crop_type, description, estimated_yield, expected_harvest_date, farmer_id, location, price, qr_code_url, quality_check_status, quality_grade, quantity, sow_date, stage, status, trace_log, updated_at, variety
+
+Table: users
+Columns: id, balance, blocked, email, name, password, phone, role, district, resetToken, resetTokenExpiry, state, verificationToken, verified, reset_token, reset_token_expiry, verification_token, location, profile_image_url
+

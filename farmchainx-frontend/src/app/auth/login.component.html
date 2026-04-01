@@ -1,0 +1,313 @@
+<div
+  class="min-h-[110vh] w-full relative flex flex-col items-center justify-center pt-40 pb-20 px-4 selection:bg-emerald-500/30 selection:text-white font-sans overflow-hidden bg-gradient-to-br from-slate-50 via-gray-50 to-emerald-50/30">
+
+  <!-- ANIMATED BACKGROUND -->
+  <div class="fixed inset-0 z-0 overflow-hidden">
+    <div
+      class="absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-emerald-500/8 rounded-full blur-[150px] animate-pulse-slow">
+    </div>
+    <div
+      class="absolute bottom-[10%] right-[10%] w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[120px] animate-pulse-slow delay-1000">
+    </div>
+    <div
+      class="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-400/5 rounded-full blur-[180px]">
+    </div>
+  </div>
+
+  <!-- FLOATING PARTICLES -->
+  <div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="absolute top-[20%] left-[15%] w-2 h-2 bg-emerald-400/30 rounded-full animate-float"></div>
+    <div class="absolute top-[60%] left-[80%] w-3 h-3 bg-emerald-500/20 rounded-full animate-float delay-500"></div>
+    <div class="absolute top-[80%] left-[25%] w-2 h-2 bg-blue-400/20 rounded-full animate-float delay-1000"></div>
+    <div class="absolute top-[30%] left-[70%] w-1.5 h-1.5 bg-emerald-400/40 rounded-full animate-float delay-700"></div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="relative z-10 max-w-[440px] w-full animate-fade-in-up">
+
+    <!-- GLASS CARD -->
+    <div
+      class="bg-white/80 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_30px_80px_rgba(0,0,0,0.08)] p-8 md:p-12 border border-white/50 relative overflow-hidden">
+
+      <!-- CARD GLOW EFFECT -->
+      <div class="absolute -top-20 -right-20 w-40 h-40 bg-emerald-400/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl"></div>
+
+      <!-- BRAND LOGO -->
+      <div class="flex justify-center mb-8 relative">
+        <div class="relative">
+          <div
+            class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-emerald-500/30 text-white transform rotate-3 hover:rotate-0 transition-transform duration-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-10 h-10">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+          </div>
+          <!-- ONLINE INDICATOR -->
+          <div
+            class="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-400 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+            <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADER -->
+      <div class="text-center mb-10 relative">
+        <h1 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight mb-3">
+          {{ t('login') }}
+        </h1>
+        <p class="text-gray-500 text-sm font-medium">
+          Welcome back! Please sign in to continue
+        </p>
+        <!-- SECURE BADGE -->
+        <div class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-emerald-50 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+            class="w-4 h-4 text-emerald-600">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+          </svg>
+          <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Secure Connection</span>
+        </div>
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div *ngIf="successMessage"
+        class="bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 text-emerald-700 p-4 rounded-2xl text-sm font-semibold flex items-center gap-3 mb-6 animate-fade-in shadow-sm">
+        <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="w-5 h-5 text-emerald-600">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-bold text-emerald-800">Success!</p>
+          <p class="text-emerald-600 text-xs">{{ successMessage }}</p>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div *ngIf="error"
+        class="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 text-red-700 p-4 rounded-2xl text-sm font-semibold flex items-center gap-3 mb-6 animate-shake shadow-sm">
+        <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="w-5 h-5 text-red-600">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="font-bold text-red-800">{{ getErrorTitle() }}</p>
+          <p class="text-red-600 text-xs">{{ error }}</p>
+        </div>
+        <button (click)="clearMessages()" class="text-red-400 hover:text-red-600 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+            class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- LOGIN MODE TOGGLE -->
+      <div class="flex justify-center mb-6">
+        <div class="p-1 bg-gray-100 rounded-2xl flex gap-1">
+          <button (click)="isOtpMode = false; updateValidators()" [class.bg-white]="!isOtpMode"
+            [class.shadow-sm]="!isOtpMode" [class.text-emerald-600]="!isOtpMode"
+            class="px-6 py-2 rounded-xl text-xs font-bold transition-all">{{ t('password') }}</button>
+          <button (click)="isOtpMode = true; updateValidators()" [class.bg-white]="isOtpMode"
+            [class.shadow-sm]="isOtpMode" [class.text-emerald-600]="isOtpMode"
+            class="px-6 py-2 rounded-xl text-xs font-bold transition-all">{{ t('otp_login') }}</button>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+        <!-- IDENTIFIER (EMAIL/PHONE) -->
+        <div class="space-y-2">
+          <label class="flex items-center gap-2 text-xs font-bold text-gray-600 uppercase tracking-wider ml-1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-4 h-4 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.1l1.453-.389a3.375 3.375 0 0 0 2.455-2.456l.389-1.453a60.107 60.107 0 0 1-2.1-15.797m-1.317 0h3c1.266 0 2.303 1.037 2.303 2.303v15c0 1.266-1.037 2.303-2.303 2.303h-15c-1.266 0-2.303-1.037-2.303-2.303v-3" />
+            </svg>
+            Email or Mobile Number
+          </label>
+          <div class="relative group">
+            <input type="text" formControlName="identifier" placeholder="Enter Email or Mobile"
+              class="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-5 py-4 text-gray-900 placeholder:text-gray-400 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all font-medium text-sm shadow-sm" />
+          </div>
+        </div>
+
+
+
+        <!-- OTP INPUT -->
+        <div *ngIf="isOtpMode && otpSent" class="space-y-4 animate-fade-in pb-4">
+          <div class="text-center pb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold ring-1 ring-inset ring-emerald-600/20">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+              </svg>
+              OTP Code Sent
+            </span>
+          </div>
+          <label class="flex items-center justify-center gap-2 text-xs font-bold text-gray-600 uppercase tracking-wider ml-1">
+            {{ t('enter_otp') }}
+          </label>
+          <input type="text" formControlName="otp" maxlength="6" placeholder="000000"
+            class="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-5 py-6 text-center tracking-[1em] font-black text-3xl text-emerald-600 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all shadow-sm" />
+          <div class="text-center mt-4">
+            <p class="text-xs text-gray-500 mb-2 font-medium">Didn't receive the code?</p>
+            <button type="button" (click)="sendOtp()" [disabled]="loading"
+              class="text-xs font-bold text-emerald-600 hover:text-emerald-700 uppercase tracking-widest transition-all disabled:opacity-50">
+              {{ loading ? 'Sending...' : t('resend_otp') }}
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSWORD (Only in Password Mode) -->
+        <div *ngIf="!isOtpMode" class="space-y-6">
+
+          <!-- PASSWORD -->
+          <div class="space-y-2">
+
+            <label class="flex items-center gap-2 text-xs font-bold text-gray-600 uppercase tracking-wider ml-1">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-4 h-4 text-gray-400">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+              {{ t('password') }}
+            </label>
+
+            <div class="relative group">
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                placeholder="Enter your password"
+                [class.border-red-300]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                [class.bg-red-50/50]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                class="w-full bg-gray-50/50 border-2 border-gray-100 rounded-2xl px-5 py-4 pr-14 text-gray-900 placeholder:text-gray-400 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all font-medium text-sm shadow-sm group-hover:border-gray-200" />
+
+              <button type="button" (click)="togglePassword()"
+                class="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-emerald-500 transition-all rounded-lg hover:bg-emerald-50">
+                <!-- show icon -->
+                <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.644C3.399 8.049 7.21 5 12 5c4.79 0 8.601 3.049 9.964 6.678a1.016 1.016 0 0 1 0 .644C20.601 15.951 16.79 19 12 19c-4.79 0-8.601-3.049-9.964-6.678Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+
+                <!-- hide icon -->
+                <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.584 10.587a3 3 0 004.243 4.243" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- FORGOT PASSWORD -->
+            <div class="flex justify-end">
+              <a routerLink="/forgot-password"
+                class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline transition">
+                {{ t('forgot_password') }}
+              </a>
+            </div>
+
+            <!-- PASSWORD ERROR -->
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              class="flex items-center gap-2 text-red-500 text-xs font-semibold ml-1">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+              </svg>
+              <span>Password is required</span>
+            </div>
+
+          </div>
+
+          <!-- REMEMBER ME -->
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <div class="relative">
+                <input type="checkbox" [(ngModel)]="rememberMe" [ngModelOptions]="{standalone: true}"
+                  class="sr-only peer" />
+                <div
+                  class="w-5 h-5 border-2 border-gray-200 rounded-md peer-checked:border-emerald-500 peer-checked:bg-emerald-500 transition-all group-hover:border-gray-300">
+                </div>
+                <svg
+                  class="absolute top-1 left-1 w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity"
+                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+              </div>
+              <span class="text-sm text-gray-600 font-medium group-hover:text-gray-800 transition-colors">{{
+                t('remember_me') || 'Remember me' }}</span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <div class="pt-4">
+          <button type="submit" [disabled]="loading"
+            class="w-full relative overflow-hidden bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white py-4 rounded-2xl font-bold text-sm uppercase tracking-wider shadow-xl shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-emerald-500/30 active:scale-[0.98] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-xl flex items-center justify-center gap-3 group">
+
+            <!-- BUTTON SHINE EFFECT -->
+            <div
+              class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent">
+            </div>
+
+            <!-- Loading Spinner -->
+            <svg *ngIf="loading" class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+            </svg>
+
+            <!-- Button Icon -->
+            <svg *ngIf="!loading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
+            </svg>
+
+            <span class="relative">{{ getButtonText() }}</span>
+          </button>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="relative py-4">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200"></div>
+          </div>
+          <div class="relative flex justify-center">
+            <span class="bg-white px-4 text-xs font-medium text-gray-400 uppercase tracking-wider">{{ t('or_continue')
+              }}</span>
+          </div>
+        </div>
+
+        <!-- REGISTER LINK -->
+        <div class="text-center">
+          <p class="text-sm text-gray-500">
+            {{ t('no_account') }}
+            <a routerLink="/register"
+              class="text-emerald-600 hover:text-emerald-700 font-bold ml-1 transition-colors inline-flex items-center gap-1 hover:gap-2">
+              {{ t('create_account') }}
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

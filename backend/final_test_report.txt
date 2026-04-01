@@ -1,0 +1,642 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/dell/.m2/wrapper/dists/apache-maven-3.9.11/03d7e36a140982eea48e22c1dcac01d8862b2550b2939e09a0809bbc5182a5bc/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.FarmChainX:backend >-----------------------
+[INFO] Building backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ backend ---
+[INFO] Deleting e:\Main_Project\backend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ backend ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 91 source files with javac [debug release 17] to target\classes
+[INFO] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Security/RateLimitingFilter.java: e:\Main_Project\backend\src\main\java\com\FarmChainX\backend\Security\RateLimitingFilter.java uses or overrides a deprecated API.
+[INFO] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Security/RateLimitingFilter.java: Recompile with -Xlint:deprecation for details.
+[INFO] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Controller/BatchController.java: Some input files use unchecked or unsafe operations.
+[INFO] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Controller/BatchController.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/EmailService.java:[12,34] variable mailSender not initialized in the default constructor
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[65,14] cannot find symbol
+  symbol:   method setListingId(java.lang.Long)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[66,14] cannot find symbol
+  symbol:   method setBatchId(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[67,14] cannot find symbol
+  symbol:   method setConsumerId(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[68,14] cannot find symbol
+  symbol:   method setDistributorId(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[69,14] cannot find symbol
+  symbol:   method setQuantity(java.lang.Double)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[70,14] cannot find symbol
+  symbol:   method setPricePerKg(double)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[71,14] cannot find symbol
+  symbol:   method setTotalAmount(double)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[72,14] cannot find symbol
+  symbol:   method setDeliveryAddress(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[73,14] cannot find symbol
+  symbol:   method setContactNumber(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[74,14] cannot find symbol
+  symbol:   method setPaymentMethod(com.FarmChainX.backend.enums.PaymentMethod)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[75,14] cannot find symbol
+  symbol:   method setFarmerProfit(double)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[76,14] cannot find symbol
+  symbol:   method setDistributorProfit(double)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[78,14] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[79,14] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[84,14] cannot find symbol
+  symbol:   method setTrackingNumber(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[87,18] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[88,18] cannot find symbol
+  symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[89,18] cannot find symbol
+  symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[91,18] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[92,18] cannot find symbol
+  symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[93,18] cannot find symbol
+  symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[103,79] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,31] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,71] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,99] cannot find symbol
+  symbol:   method getContactNumber()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[115,27] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[115,69] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[117,35] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[122,50] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[130,27] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[135,52] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[132,35] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[137,50] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[144,23] cannot find symbol
+  symbol:   method getBatchId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[144,59] cannot find symbol
+  symbol:   method getBatchId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[146,53] cannot find symbol
+  symbol:   method getBatchId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[149,79] cannot find symbol
+  symbol:   method getBatchId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,34] cannot find symbol
+  symbol:   method getBalance()
+  location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,68] cannot find symbol
+  symbol:   method getBalance()
+  location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,15] cannot find symbol
+  symbol:   method setBalance(double)
+  location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[162,49] cannot find symbol
+  symbol:   method builder()
+  location: class com.FarmChainX.backend.Model.WalletTransaction
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[179,18] cannot find symbol
+  symbol:   method getBalance()
+  location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[179,50] cannot find symbol
+  symbol:   method getBalance()
+  location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[182,29] cannot find symbol
+  symbol:   method getBalance()
+  location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[185,49] cannot find symbol
+  symbol:   method builder()
+  location: class com.FarmChainX.backend.Model.WalletTransaction
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[200,34] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[206,14] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[207,14] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[210,18] cannot find symbol
+  symbol:   method setDistributorStatus(com.FarmChainX.backend.enums.DistributorStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[211,18] cannot find symbol
+  symbol:   method setInTransitAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[213,18] cannot find symbol
+  symbol:   method setDistributorStatus(com.FarmChainX.backend.enums.DistributorStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[214,18] cannot find symbol
+  symbol:   method setDeliveredAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[216,22] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[217,22] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[227,46] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[224,29] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[229,44] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[239,34] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[242,18] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[245,18] cannot find symbol
+  symbol:   method getStatus()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[248,14] cannot find symbol
+  symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[249,14] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[250,14] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[253,59] cannot find symbol
+  symbol:   method getListingId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[256,59] cannot find symbol
+  symbol:   method getTotalAmount()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[256,83] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[257,14] cannot find symbol
+  symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[258,14] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[266,51] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[263,27] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[268,42] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[274,36] cannot find symbol
+  symbol:   method getStatus()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[275,37] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[303,18] cannot find symbol
+  symbol:   method getStatus()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[303,64] cannot find symbol
+  symbol:   method getStatus()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[308,14] cannot find symbol
+  symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[309,14] cannot find symbol
+  symbol:   method setCancelReason(java.lang.String)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[310,14] cannot find symbol
+  symbol:   method setCancelledAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[311,14] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[319,34] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[316,22] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[321,37] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[325,41] cannot find symbol
+  symbol:   method getListingId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[326,62] cannot find symbol
+  symbol:   method getQuantity()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[366,22] invalid method reference
+  cannot find symbol
+    symbol:   method getListingId()
+    location: class com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[383,18] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[384,30] cannot find symbol
+  symbol:   method getDistributorId()
+  location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[385,18] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[386,30] cannot find symbol
+  symbol:   method getConsumerId()
+  location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[407,35] cannot find symbol
+  symbol:   method getId()
+  location: variable u of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[408,32] cannot find symbol
+  symbol:   method getId()
+  location: variable u of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[420,29] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[421,40] cannot find symbol
+  symbol:   method getOrderId()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[422,30] cannot find symbol
+  symbol:   method getQuantity()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[423,32] cannot find symbol
+  symbol:   method getPricePerKg()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[424,33] cannot find symbol
+  symbol:   method getTotalAmount()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[425,28] cannot find symbol
+  symbol:   method getStatus()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[426,36] cannot find symbol
+  symbol:   method getTrackingNumber()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[427,37] cannot find symbol
+  symbol:   method getTransitLocation()
+  location: variable order of type com.FarmChainX.backend.Model.Order
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.110 s
+[INFO] Finished at: 2026-03-26T15:29:14+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project backend: Compilation failure: Compilation failure: 
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/EmailService.java:[12,34] variable mailSender not initialized in the default constructor
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[65,14] cannot find symbol
+[ERROR]   symbol:   method setListingId(java.lang.Long)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[66,14] cannot find symbol
+[ERROR]   symbol:   method setBatchId(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[67,14] cannot find symbol
+[ERROR]   symbol:   method setConsumerId(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[68,14] cannot find symbol
+[ERROR]   symbol:   method setDistributorId(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[69,14] cannot find symbol
+[ERROR]   symbol:   method setQuantity(java.lang.Double)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[70,14] cannot find symbol
+[ERROR]   symbol:   method setPricePerKg(double)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[71,14] cannot find symbol
+[ERROR]   symbol:   method setTotalAmount(double)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[72,14] cannot find symbol
+[ERROR]   symbol:   method setDeliveryAddress(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[73,14] cannot find symbol
+[ERROR]   symbol:   method setContactNumber(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[74,14] cannot find symbol
+[ERROR]   symbol:   method setPaymentMethod(com.FarmChainX.backend.enums.PaymentMethod)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[75,14] cannot find symbol
+[ERROR]   symbol:   method setFarmerProfit(double)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[76,14] cannot find symbol
+[ERROR]   symbol:   method setDistributorProfit(double)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[78,14] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[79,14] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[84,14] cannot find symbol
+[ERROR]   symbol:   method setTrackingNumber(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[87,18] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[88,18] cannot find symbol
+[ERROR]   symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[89,18] cannot find symbol
+[ERROR]   symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[91,18] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[92,18] cannot find symbol
+[ERROR]   symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[93,18] cannot find symbol
+[ERROR]   symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[103,79] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,31] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,71] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[113,99] cannot find symbol
+[ERROR]   symbol:   method getContactNumber()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[115,27] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[115,69] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[117,35] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[122,50] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[130,27] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[135,52] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[132,35] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[137,50] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[144,23] cannot find symbol
+[ERROR]   symbol:   method getBatchId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[144,59] cannot find symbol
+[ERROR]   symbol:   method getBatchId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[146,53] cannot find symbol
+[ERROR]   symbol:   method getBatchId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[149,79] cannot find symbol
+[ERROR]   symbol:   method getBatchId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,34] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,68] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[159,15] cannot find symbol
+[ERROR]   symbol:   method setBalance(double)
+[ERROR]   location: variable farmer of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[162,49] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.FarmChainX.backend.Model.WalletTransaction
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[179,18] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[179,50] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[182,29] cannot find symbol
+[ERROR]   symbol:   method getBalance()
+[ERROR]   location: variable user of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[185,49] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.FarmChainX.backend.Model.WalletTransaction
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[200,34] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[206,14] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[207,14] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[210,18] cannot find symbol
+[ERROR]   symbol:   method setDistributorStatus(com.FarmChainX.backend.enums.DistributorStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[211,18] cannot find symbol
+[ERROR]   symbol:   method setInTransitAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[213,18] cannot find symbol
+[ERROR]   symbol:   method setDistributorStatus(com.FarmChainX.backend.enums.DistributorStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[214,18] cannot find symbol
+[ERROR]   symbol:   method setDeliveredAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[216,22] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[217,22] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[227,46] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[224,29] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[229,44] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable updatedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[239,34] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[242,18] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[245,18] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[248,14] cannot find symbol
+[ERROR]   symbol:   method setPaymentStatus(com.FarmChainX.backend.enums.PaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[249,14] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[250,14] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[253,59] cannot find symbol
+[ERROR]   symbol:   method getListingId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[256,59] cannot find symbol
+[ERROR]   symbol:   method getTotalAmount()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[256,83] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[257,14] cannot find symbol
+[ERROR]   symbol:   method setFarmerPaymentStatus(com.FarmChainX.backend.enums.FarmerPaymentStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[258,14] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[266,51] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[263,27] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[268,42] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable savedOrder of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[274,36] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[275,37] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[303,18] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[303,64] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[308,14] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.FarmChainX.backend.enums.OrderStatus)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[309,14] cannot find symbol
+[ERROR]   symbol:   method setCancelReason(java.lang.String)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[310,14] cannot find symbol
+[ERROR]   symbol:   method setCancelledAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[311,14] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[319,34] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[316,22] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[321,37] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[325,41] cannot find symbol
+[ERROR]   symbol:   method getListingId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[326,62] cannot find symbol
+[ERROR]   symbol:   method getQuantity()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[366,22] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getListingId()
+[ERROR]     location: class com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[383,18] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[384,30] cannot find symbol
+[ERROR]   symbol:   method getDistributorId()
+[ERROR]   location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[385,18] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[386,30] cannot find symbol
+[ERROR]   symbol:   method getConsumerId()
+[ERROR]   location: variable o of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[407,35] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable u of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[408,32] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable u of type com.FarmChainX.backend.Model.User
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[420,29] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[421,40] cannot find symbol
+[ERROR]   symbol:   method getOrderId()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[422,30] cannot find symbol
+[ERROR]   symbol:   method getQuantity()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[423,32] cannot find symbol
+[ERROR]   symbol:   method getPricePerKg()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[424,33] cannot find symbol
+[ERROR]   symbol:   method getTotalAmount()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[425,28] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[426,36] cannot find symbol
+[ERROR]   symbol:   method getTrackingNumber()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] /e:/Main_Project/backend/src/main/java/com/FarmChainX/backend/Service/OrderService.java:[427,37] cannot find symbol
+[ERROR]   symbol:   method getTransitLocation()
+[ERROR]   location: variable order of type com.FarmChainX.backend.Model.Order
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

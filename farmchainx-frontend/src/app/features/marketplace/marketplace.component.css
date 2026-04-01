@@ -1,0 +1,187 @@
+:host {
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --slate-900: #0f172a;
+}
+
+.marketplace-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* CARDS */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.product-card {
+  background: white;
+  border-radius: 2.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* SEARCH & FILTERS */
+.glass-search-bar {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border-radius: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-pill {
+  height: 56px;
+  padding: 0 1.5rem;
+  border: 1px solid #f1f5f9;
+  border-radius: 1.5rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #1e293b;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s;
+  outline: none;
+}
+
+.filter-pill:focus {
+  border-color: #10b981;
+  background: white;
+  box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.1);
+}
+
+/* BUTTONS */
+.action-btn-primary {
+  flex: 1;
+  height: 52px;
+  background: var(--slate-900);
+  color: white;
+  border-radius: 1.25rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.2);
+}
+
+.action-btn-primary:hover:not(:disabled) {
+  background: #000;
+  transform: scale(1.02);
+}
+
+.action-btn-secondary {
+  width: 52px;
+  height: 52px;
+  background: #f1f5f9;
+  color: var(--slate-900);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.action-btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.utility-btn {
+  height: 40px;
+  background: white;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #64748b;
+  transition: all 0.3s;
+}
+
+.utility-btn:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: var(--slate-900);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.premium-gradient {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+}
+
+/* MODALS (Simplified for brevity, assuming standard modal CSS exists or using glassmorphism) */
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+.animate-scan {
+  animation: scan 2s linear infinite;
+}
+
+.modal {
+  z-index: 9999;
+}
+
+/* CATEGORY SELECTOR */
+.active-cat {
+  border-color: #10b981 !important;
+  background: #f0fdf4 !important;
+  box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.15) !important;
+  transform: translateY(-4px);
+}
+
+.active-cat span:last-child {
+  color: #059669 !important;
+}
+
+.dark-glow {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.snap-x {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-start {
+  scroll-snap-align: start;
+}

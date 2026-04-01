@@ -1,0 +1,182 @@
+<div class="min-h-screen relative bg-white selection:bg-emerald-500/30 selection:text-white font-sans overflow-x-hidden text-slate-900">
+
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2') format('woff2');
+    }
+    .poppins { font-family: 'Poppins', sans-serif !important; }
+
+    @keyframes marquee-infinite {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-infinite {
+        animation: marquee-infinite 40s linear infinite;
+    }
+    .animate-reveal {
+      animation: reveal 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes reveal {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+
+  <div class="relative z-10 pt-28">
+    <!-- NAVIGATION REMOVED (GLOBAL HEADER USED) -->
+
+    <!-- HERO SECTION -->
+    <section class="min-h-[80vh] pt-0 pb-20 px-10 flex items-center relative">
+      <div class="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-20 items-center w-full">
+        <div class="animate-fade-in-up">
+          <div class="inline-flex items-center gap-3 bg-emerald-50 rounded-full px-4 py-2 mb-10 border border-emerald-100">
+            <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 poppins">12.93°N, 80.12°E • {{ location() || 'Detecting Location...' }}</span>
+          </div>
+
+          <h1 class="text-5xl lg:text-7xl font-black text-slate-800 leading-[1.2] lg:leading-[1.1] tracking-tight mb-12 poppins animate-reveal">
+             {{ t('hero_title') }} <br />
+             <span class="text-emerald-500 shadow-emerald-500/20 poppins italic">{{ t('supply_chain_revolution') }}</span>
+          </h1>
+
+          <p class="text-base lg:text-lg text-slate-500 max-w-xl mb-14 font-bold poppins leading-[1.6]">
+            {{ t('hero_subtitle') }}
+          </p>
+
+          <div class="flex items-center gap-14">
+            <a routerLink="/register" class="px-10 py-5 bg-[#10b981] text-white font-black rounded-full shadow-lg shadow-emerald-500/20 hover:scale-110 transition-all poppins uppercase tracking-widest italic text-[14px]">
+              {{ t('get_started') }}
+            </a>
+            <a routerLink="/marketplace" class="text-[14px] font-black text-slate-800 uppercase tracking-[0.2em] italic poppins hover:text-emerald-600 transition-colors">
+              {{ t('explore_network') }}
+            </a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <div class="rounded-[4rem] overflow-hidden shadow-2xl border-[16px] border-white relative">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200" 
+                 class="w-full h-[700px] object-cover transition-transform duration-700 group-hover:scale-105" alt="Farmer">
+            
+            <!-- AI Monitoring Card Overlay -->
+            <div class="absolute bottom-10 left-10 right-10 glass-pill p-10 rounded-[3rem] shadow-2xl animate-float-y">
+               <div class="flex items-center gap-6">
+                 <div class="w-16 h-16 bg-[#10b981] rounded-full flex items-center justify-center text-white text-3xl border-4 border-white shadow-lg">🌱</div>
+                 <div>
+                    <div class="text-slate-950 font-black text-xl poppins">AI Crop Monitoring Active</div>
+                    <div class="text-emerald-600 text-[11px] font-bold uppercase tracking-widest poppins">Verified Sensor Node #881</div>
+                 </div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="py-40 px-10">
+      <div class="max-w-[1440px] mx-auto grid lg:grid-cols-3 gap-10">
+         <!-- Card 1 -->
+         <div class="bg-slate-50/50 p-14 rounded-[4rem] border border-slate-100 group hover:bg-white hover:shadow-2xl transition-all duration-500">
+            <div class="w-20 h-20 bg-slate-100 rounded-2xl flex items-center justify-center text-4xl mb-12 shadow-inner group-hover:rotate-6 transition-all duration-500">⛓️</div>
+            <h3 class="text-3xl font-black mb-6 text-slate-900 poppins">{{ t('immutable_chain') }}</h3>
+            <p class="text-slate-500 text-lg leading-relaxed font-semibold poppins">{{ t('immutable_chain_desc') }}</p>
+         </div>
+         <!-- Card 2 (Featured) -->
+         <div class="bg-slate-950 p-14 rounded-[4rem] shadow-2xl group transform hover:-translate-y-4 transition-all duration-700">
+            <div class="w-20 h-20 bg-[#10b981] rounded-2xl flex items-center justify-center text-4xl mb-12 shadow-[0_0_30px_rgba(16,185,129,0.4)]">🧠</div>
+            <h3 class="text-3xl font-black mb-6 text-white poppins">{{ t('vision_intelligence') }}</h3>
+            <p class="text-slate-400 text-lg leading-relaxed font-semibold poppins">{{ t('vision_intelligence_desc') }}</p>
+         </div>
+         <!-- Card 3 -->
+         <div class="bg-slate-50/50 p-14 rounded-[4rem] border border-slate-100 group hover:bg-white hover:shadow-2xl transition-all duration-500">
+            <div class="w-20 h-20 bg-slate-100 rounded-2xl flex items-center justify-center text-4xl mb-12 shadow-inner group-hover:scale-110 transition-all duration-500">🌍</div>
+            <h3 class="text-3xl font-black mb-6 text-slate-900 poppins">{{ t('direct_logistics') }}</h3>
+            <p class="text-slate-500 text-lg leading-relaxed font-semibold poppins">{{ t('direct_logistics_desc') }}</p>
+         </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS -->
+    <section class="py-20 px-10 bg-slate-950 relative overflow-hidden">
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1464226184884-88481ae69442?auto=format&fit=crop&q=80&w=1600')] opacity-10 grayscale"></div>
+      <div class="max-w-[1440px] mx-auto relative z-10 grid md:grid-cols-4 gap-12 text-center">
+        <div class="animate-fade-in-up">
+          <div class="text-[54px] font-black text-white poppins leading-none mb-3">1.2M</div>
+          <div class="text-[12px] font-bold text-emerald-500 uppercase tracking-[0.3em] poppins">{{ t('metric_tons_tracked') }}</div>
+        </div>
+        <div class="animate-fade-in-up" style="animation-delay: 0.1s">
+          <div class="text-[54px] font-black text-white poppins leading-none mb-3">48K+</div>
+          <div class="text-[12px] font-bold text-emerald-500 uppercase tracking-[0.3em] poppins">{{ t('verified_producers') }}</div>
+        </div>
+        <div class="animate-fade-in-up" style="animation-delay: 0.2s">
+          <div class="text-[54px] font-black text-white poppins leading-none mb-3">0.0s</div>
+          <div class="text-[12px] font-bold text-emerald-500 uppercase tracking-[0.3em] poppins">{{ t('verification_latency') }}</div>
+        </div>
+        <div class="animate-fade-in-up" style="animation-delay: 0.3s">
+          <div class="text-[54px] font-black text-white poppins leading-none mb-3">100%</div>
+          <div class="text-[12px] font-bold text-emerald-500 uppercase tracking-[0.3em] poppins">{{ t('proof_of_origin') }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE MARQUEE (DYNAMIC) -->
+    <section class="py-20 overflow-hidden bg-white">
+        <div class="max-w-[1440px] mx-auto px-10 mb-20 flex justify-between items-end">
+          <div>
+            <span class="text-emerald-600 font-extrabold uppercase tracking-[0.4em] text-[10px] mb-4 block italic">Live Marketplace</span>
+            <h2 class="text-6xl font-black text-slate-950 tracking-tighter poppins italic leading-none">{{ t('global_harvest') }}.</h2>
+          </div>
+          <a routerLink="/marketplace" class="text-[12px] font-black text-slate-400 uppercase tracking-widest border-b-2 border-slate-100 pb-1 hover:border-emerald-500 hover:text-emerald-600 transition-all">{{ t('view_all_commodities') }} →</a>
+        </div>
+
+        <div class="flex animate-marquee-infinite gap-10 px-10">
+            <div *ngFor="let crop of crops()" class="flex-shrink-0 w-[450px] h-[300px] rounded-[3rem] overflow-hidden border-[10px] border-white shadow-xl relative group">
+                <img [src]="crop.image" loading="lazy" class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-700">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/60 to-transparent p-10">
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-black uppercase text-sm italic poppins">{{ crop.cropName }}</span>
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-xl italic poppins">{{ t('rupee') }}{{ crop.price || 0 }}/kg</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Duplicate for infinite effect -->
+            <div *ngFor="let crop of crops()" class="flex-shrink-0 w-[450px] h-[300px] rounded-[3rem] overflow-hidden border-[10px] border-white shadow-xl relative group">
+                <img [src]="crop.image" loading="lazy" class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-700">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/60 to-transparent p-10">
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-black uppercase text-sm italic poppins">{{ crop.cropName }}</span>
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-4 py-2 rounded-xl italic poppins">{{ t('rupee') }}{{ crop.price || 0 }}/kg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION (EXACT MATCH TO IMAGE) -->
+    <section class="py-32 px-10">
+      <div class="max-w-[1440px] mx-auto rounded-[6rem] border-[20px] border-white shadow-2xl relative overflow-hidden bg-white text-center">
+        <div class="relative z-10 p-20 lg:p-32">
+          <h2 class="text-slate-950 text-7xl lg:text-[140px] font-black mb-10 leading-none tracking-tighter poppins italic">
+             {{ t('ready_to_secure') }} <br />
+             the <span class="text-emerald-500 uppercase tracking-tighter not-italic">{{ t('the_future') }}</span>
+          </h2>
+          <p class="text-slate-500 text-2xl lg:text-4xl mb-20 max-w-4xl mx-auto font-bold poppins leading-[1.1]">
+            {{ t('join_movement') }}
+          </p>
+          <a routerLink="/register" class="inline-block px-16 py-8 bg-slate-950 text-white font-black rounded-full shadow-2xl text-[14px] uppercase tracking-[0.3em] italic hover:scale-105 transition-all poppins shadow-slate-950/30">
+            {{ t('start_your_node') }}
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+  </div>
+</div>

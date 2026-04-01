@@ -1,0 +1,153 @@
+<div class="page-root animate-fade-in">
+
+  <!-- ── PAGE HEADER ── -->
+  <header class="page-header">
+    <div class="header-info">
+      <h1 class="header-title">Verified Node Ledger</h1>
+      <p class="header-subtitle">Management of authorized network participants and identity verification</p>
+    </div>
+    
+    <div class="header-stats hidden md:flex">
+      <div class="mini-stat">
+        <span class="mini-label">Total Nodes</span>
+        <span class="mini-value text-indigo-600">{{ users().length }}</span>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-label">Active Syncs</span>
+        <span class="mini-value text-emerald-500">
+          <span class="pulse-dot"></span>
+          {{ users().length - 2 }} <!-- Simulated active nodes -->
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── FILTER BAR ── -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <lucide-icon name="search" class="search-icon w-5 h-5"></lucide-icon>
+      <input type="text" placeholder="Search by name, email, or identity node..." 
+             (input)="search.set($any($event.target).value)" 
+             class="search-input" />
+    </div>
+
+    <div class="filters-actions">
+      <select class="filter-select" (change)="statusFilter.set($any($event.target).value)">
+        <option value="ALL">All States</option>
+        <option value="ACTIVE">Authorized</option>
+        <option value="INACTIVE">Quarantined</option>
+      </select>
+
+      <select class="filter-select" (change)="roleFilter.set($any($event.target).value)">
+        <option value="ALL">All Protocols</option>
+        <option value="FARMER">Farmer Node</option>
+        <option value="DISTRIBUTOR">Distributor Node</option>
+        <option value="BUYER">Consumer Node</option>
+        <option value="ADMIN">Control Node</option>
+      </select>
+
+      <button class="btn-refresh" (click)="loadUsers()">
+        <lucide-icon name="refresh-cw" class="w-4 h-4" [class.animate-spin]="loading()"></lucide-icon>
+        Sync
+      </button>
+    </div>
+  </div>
+
+  <!-- ── TABLE CARD ── -->
+  <div class="table-card" [class.loading]="loading()">
+    <div *ngIf="loading()" class="loading-overlay">
+       <div class="spinner"></div>
+       <span>Verifying Node Integrity...</span>
+    </div>
+
+    <div class="table-scroll custom-scrollbar">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="pl-8">Identity Node</th>
+            <th>Protocol</th>
+            <th>Network Status</th>
+            <th>Verification Date</th>
+            <th class="pr-8 text-right">Access Controls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filteredUsers()" class="ledger-row">
+            
+            <!-- User Identity -->
+            <td class="pl-8">
+              <div class="user-cell">
+                <div class="avatar-node">
+                   {{ (u.name || u.email || 'A')[0].toUpperCase() }}
+                </div>
+                <div class="user-info">
+                  <div class="user-primary">{{ u.name || u.fullName || 'Anonymous Node' }}</div>
+                  <div class="user-secondary">{{ u.email }}</div>
+                </div>
+              </div>
+            </td>
+
+            <!-- Role / Protocol -->
+            <td>
+              <span class="protocol-badge" [class]="u.role?.toLowerCase()">
+                {{ u.role }}
+              </span>
+            </td>
+
+            <!-- Status -->
+            <td>
+              <div class="status-indicator" [class.active]="!u.blocked" [class.blocked]="u.blocked">
+                <span class="status-dot"></span>
+                {{ u.blocked ? 'Quarantined' : 'Synchronized' }}
+              </div>
+            </td>
+
+            <!-- Date -->
+            <td>
+               <span class="date-node">{{ (u.createdAt | date:'MMM dd, yyyy') || 'Synchronized Today' }}</span>
+            </td>
+
+            <!-- Actions -->
+            <td class="pr-8 text-right">
+              <div class="actions-flex justify-end">
+                <button (click)="toggleBlock(u)" class="action-btn" [title]="u.blocked ? 'Authorized' : 'Quarantine'">
+                   <lucide-icon [name]="u.blocked ? 'shield-check' : 'shield-alert'" 
+                                [class]="u.blocked ? 'text-emerald-500' : 'text-red-500'" class="w-5 h-5"></lucide-icon>
+                </button>
+                <select #rSelect class="action-select" (change)="pendingRoleChange = {user: u, role: rSelect.value}">
+                   <option *ngFor="let r of ['FARMER','DISTRIBUTOR','BUYER','ADMIN']" [value]="r" [selected]="u.role === r">{{ r }}</option>
+                </select>
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredUsers().length === 0 && !loading()" class="empty-ledger">
+         <lucide-icon name="search-x" class="w-16 h-16 text-slate-200 mb-4"></lucide-icon>
+         <p class="text-slate-400 font-bold italic">No matching identity nodes found in the ledger.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ───── Confirmation Modal ───── -->
+<div class="modal-root animate-fade-in" *ngIf="pendingRoleChange">
+  <div class="modal-card">
+    <div class="modal-icon warning">
+      <lucide-icon name="alert-triangle" class="w-8 h-8"></lucide-icon>
+    </div>
+    <h3 class="modal-title">Protocol Shift</h3>
+    <p class="modal-desc">
+      Are you sure you want to shift node <strong>{{ pendingRoleChange.user.name }}</strong> to the <strong>{{ pendingRoleChange.role }}</strong> protocol?
+    </p>
+
+    <div class="modal-footer">
+      <button (click)="pendingRoleChange = null" class="btn-cancel">Abort</button>
+      <button (click)="confirmRoleChange()" class="btn-confirm">Execute</button>
+    </div>
+  </div>
+</div>

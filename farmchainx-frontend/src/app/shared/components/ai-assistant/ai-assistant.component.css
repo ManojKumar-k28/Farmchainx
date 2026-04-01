@@ -1,0 +1,32 @@
+/* AI Assistant Styles */
+.animate-slide-in {
+  animation: slide-in 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(30px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.poppins {
+  font-family: 'Poppins', sans-serif !important;
+}

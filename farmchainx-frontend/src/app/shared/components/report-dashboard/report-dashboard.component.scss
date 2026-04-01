@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  margin-top: 1rem;
+}
+
+.report-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

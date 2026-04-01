@@ -1,0 +1,84 @@
+<div class="page-root animate-fade-in">
+
+  <!-- ── PAGE HEADER ── -->
+  <header class="page-header">
+    <div class="header-info">
+      <h1 class="header-title">Network Analytics</h1>
+      <p class="header-subtitle">Comprehensive data visualization of node distribution and asset flux</p>
+    </div>
+    
+    <div class="filters-actions">
+       <button class="btn-refresh" (click)="refresh()" [disabled]="loading()">
+          <lucide-icon name="refresh-cw" class="w-4 h-4" [class.animate-spin]="loading()"></lucide-icon>
+          {{ loading() ? 'Syncing...' : 'Re-Sync Analytics' }}
+       </button>
+    </div>
+  </header>
+
+  <div *ngIf="loading()" class="loading-full">
+     <div class="sync-spinner"></div>
+     <span class="sync-text">Synchronizing Network Data...</span>
+  </div>
+
+  <div *ngIf="!loading()" class="reports-content">
+    
+    <!-- ── ANALYTICS GRID ── -->
+    <div class="analytics-grid-main">
+
+      <!-- USER DISTRIBUTION PIE -->
+      <div class="analysis-card">
+        <div class="card-header">
+          <h3 class="card-title">Node Protocol Distribution</h3>
+          <span class="tag-status">Live Ledger</span>
+        </div>
+        <div class="chart-container">
+           <canvas baseChart [data]="userPieConfig.data" [options]="userPieConfig.options" [type]="'pie'"></canvas>
+        </div>
+        <div class="card-footer-stats mt-4">
+           <div class="footer-stat" *ngFor="let label of userPieConfig.data.labels; let i = index">
+              <span class="stat-dot" [style.background]="getPieColor(i)"></span>
+              <span class="stat-name">{{ label }}</span>
+              <span class="stat-count">{{ userPieConfig.data.datasets[0].data[i] }}</span>
+           </div>
+        </div>
+      </div>
+
+      <!-- USER COUNT BAR -->
+      <div class="analysis-card">
+         <div class="card-header">
+           <h3 class="card-title">User Density Metrics</h3>
+           <span class="tag-status">Sync Verified</span>
+         </div>
+         <div class="chart-container">
+           <canvas baseChart [data]="userBarConfig.data" [options]="userBarConfig.options" [type]="'bar'"></canvas>
+         </div>
+      </div>
+
+    </div>
+
+    <!-- SECONDARY BIG ANALYTICS -->
+    <div class="big-analysis-card mt-12">
+      <div class="card-header-row mb-12">
+        <div>
+           <h3 class="card-title text-2xl font-black">Ledger Asset Flux</h3>
+           <p class="text-sm text-slate-400 font-bold uppercase tracking-widest mt-1">Crop-wise density and market status</p>
+        </div>
+        <div class="ledger-indicator">
+           <span class="pulse-dot"></span>
+           Stable
+        </div>
+      </div>
+
+      <div class="charts-row">
+         <div class="chart-sub">
+            <h4 class="sub-chart-title">Peak Sales Flux</h4>
+            <div class="h-[400px]">
+               <canvas baseChart [data]="cropBarConfig.data" [options]="cropBarConfig.options" [type]="'bar'"></canvas>
+            </div>
+         </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

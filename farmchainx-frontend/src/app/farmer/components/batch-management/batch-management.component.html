@@ -1,0 +1,216 @@
+<div
+  class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-start justify-center z-[9999] pt-[44px] pb-0 px-4 font-['Poppins']">
+  <div
+    class="bg-white/90 backdrop-blur-2xl rounded-[3rem] shadow-2xl w-full max-w-7xl max-h-[96vh] overflow-hidden flex flex-col border border-white/50 animate-fade-in-down">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center px-10 py-2.5 border-b bg-white/60">
+      <div>
+        <h2 class="text-lg font-semibold">Batch Management</h2>
+        <p class="text-xs text-gray-500">
+          Manage batches — split, merge, status, trace
+        </p>
+      </div>
+
+      <div class="flex gap-2">
+        <button (click)="processDailyHarvest()" [disabled]="processingHarvest || user?.role !== 'FARMER'"
+          class="px-3 py-1.5 text-xs rounded bg-green-100 text-green-700 hover:bg-green-200 transition">
+          {{ processingHarvest ? 'Processing…' : 'Process Today’s Harvest' }}
+        </button>
+
+        <button (click)="fetchBatches()" class="px-3 py-1.5 text-xs border rounded hover:bg-gray-100 transition">
+          Refresh
+        </button>
+
+        <button (click)="close.emit()"
+          class="px-3 py-1.5 text-xs bg-gray-800 text-white rounded hover:bg-gray-900 transition">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="error" class="m-4 p-3 bg-red-50 text-red-700 text-xs rounded">
+      {{ error }}
+    </div>
+
+    <!-- BATCHES TABLE -->
+    <div class="p-6 overflow-x-auto overflow-y-auto flex-1">
+      <table class="w-full text-sm border border-gray-200 rounded-lg">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="p-2 text-left">Batch</th>
+            <th class="p-2 text-left">Crop</th>
+            <th class="p-2 text-left">Qty</th>
+            <th class="p-2 text-left">Status</th>
+            <th class="p-2 text-left">Quality</th>
+            <th class="p-2 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- EMPTY STATE -->
+          <tr *ngIf="!batches.length && !error">
+            <td colspan="6" class="p-8 text-center text-gray-400 italic">
+              No batches found for your account.
+            </td>
+          </tr>
+
+          <ng-container *ngFor="let b of batches">
+            <!-- BATCH ROW -->
+            <tr class="border-b hover:bg-gray-50 transition">
+              <td class="p-2">
+                <button class="flex items-center gap-1 text-left font-medium" (click)="toggleExpand(b.batchId)">
+                  {{ expandedBatchId === b.batchId ? '▼' : '▶' }} {{ b.batchId }}
+                </button>
+              </td>
+              <td class="p-2">{{ b.cropType }}</td>
+              <td class="p-2">{{ b.totalQuantity }} kg</td>
+              <td class="p-2">
+                <span class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="{
+                        'bg-green-100 text-green-700': b.status === 'ACTIVE',
+                        'bg-yellow-100 text-yellow-700': b.status === 'PENDING',
+                        'bg-red-100 text-red-700': b.status === 'CLOSED',
+                        'bg-gray-100 text-gray-700': b.status !== 'ACTIVE' && b.status !== 'PENDING' && b.status !== 'CLOSED'
+                      }">
+                  {{ b.status }}
+                </span>
+              </td>
+              <td class="p-2">{{ b.avgQualityScore != null ? (b.avgQualityScore + '%') : '-' }}</td>
+              <td class="p-2">
+                <button class="text-xs text-blue-600 hover:underline" (click)="toggleExpand(b.batchId)">
+                  Details
+                </button>
+              </td>
+            </tr>
+
+            <!-- EXPANDED ROW -->
+            <tr *ngIf="expandedBatchId === b.batchId">
+              <td colspan="6" class="bg-gray-50 p-4">
+                <div class="grid md:grid-cols-[2fr_1.3fr] gap-6">
+
+                  <!-- LEFT: Crops List -->
+                  <div>
+                    <p class="text-xs font-semibold mb-2">Crops in this batch</p>
+
+                    <div *ngIf="loadingCrops[b.batchId]" class="text-xs text-gray-500">
+                      Loading crops…
+                    </div>
+
+                    <div *ngIf="!loadingCrops[b.batchId] && !batchCrops[b.batchId]?.length"
+                      class="text-xs text-gray-400">
+                      No crops found
+                    </div>
+
+                    <div *ngFor="let c of batchCrops[b.batchId]" class="bg-white border rounded-lg p-3 mb-2 shadow-sm">
+                      <div *ngIf="editingCropId !== c.cropId" class="flex flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                          <p class="text-xs font-bold text-slate-800">{{ c.cropName }}</p>
+                          <button (click)="startEditCrop(c)" class="text-[10px] text-blue-600 font-bold uppercase hover:underline">Edit</button>
+                        </div>
+                        <p class="text-[10px] text-gray-500">
+                          Qty: <span class="text-slate-700 font-bold">{{ c.quantity }}</span> | 
+                          Price: <span class="text-slate-700 font-bold">₹{{ c.price || 0 }}</span> | 
+                          Status: <span class="bg-green-50 text-green-700 px-1.5 rounded">{{ c.status }}</span>
+                        </p>
+                      </div>
+
+                      <div *ngIf="editingCropId === c.cropId" class="space-y-2">
+                        <div class="flex gap-2">
+                          <input [(ngModel)]="editForm.cropName" class="w-2/3 text-xs p-1.5 border rounded" placeholder="Crop Name" />
+                          <input type="date" [(ngModel)]="editForm.expectedHarvestDate" class="w-1/3 text-xs p-1.5 border rounded" />
+                        </div>
+                        <div class="flex gap-2">
+                          <input [(ngModel)]="editForm.quantity" class="w-1/2 text-xs p-1.5 border rounded" placeholder="Qty" />
+                          <input type="number" [(ngModel)]="editForm.price" class="w-1/2 text-xs p-1.5 border rounded" placeholder="Price" />
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                          <button (click)="saveCropEdit(b.batchId)" class="flex-1 text-[10px] bg-emerald-600 text-white font-black py-2 rounded shadow-lg shadow-emerald-900/10">SAVE CHANGES</button>
+                          <button (click)="editingCropId = null" class="flex-1 text-[10px] bg-slate-100 text-slate-500 font-black py-2 rounded hover:bg-slate-200">CANCEL</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RIGHT: Actions -->
+                  <div class="space-y-3">
+
+                    <!-- RIGHT: Actions & Trace -->
+                    <div class="space-y-4">
+
+                      <!-- TRACE TIMELINE -->
+                      <div class="bg-white border rounded-lg p-3">
+                        <p class="text-xs font-semibold mb-2">Traceability Timeline</p>
+                        <app-trace-preview [batchId]="b.batchId"></app-trace-preview>
+
+                        <div class="mt-3 pt-3 border-t flex items-center justify-between">
+                          <div class="flex flex-col items-center gap-1">
+                            <img class="w-16 h-16"
+                              [src]="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + getQrUrl(b)" />
+                          </div>
+                          <a class="text-xs text-green-600 font-medium hover:underline" [href]="getQrUrl(b)"
+                            target="_blank">
+                            Open Public Trace ↗
+                          </a>
+                        </div>
+                      </div>
+
+                      <!-- STATUS UPDATE -->
+                      <div class="bg-white border rounded-lg p-3">
+                        <p class="text-xs font-semibold mb-1">Update Status</p>
+                        <div class="flex gap-2">
+                          <select [(ngModel)]="statusUpdate[b.batchId]" class="flex-1 p-1 border rounded">
+                            <option value="">Select</option>
+                            <option *ngFor="let s of STATUS_OPTIONS" [value]="s">{{ s }}</option>
+                          </select>
+                          <button (click)="applyStatusUpdate(b.batchId)" [disabled]="loadingAction[b.batchId]"
+                            class="px-2 py-1 text-xs rounded bg-blue-600 text-white hover:bg-blue-700 transition">
+                            {{ loadingAction[b.batchId] ? 'Saving…' : 'Save' }}
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- QUALITY UPDATE -->
+                      <div *ngIf="qualityUpdate[b.batchId]" class="bg-white border rounded-lg p-3">
+                        <p class="text-xs font-semibold mb-1">Quality Grade</p>
+                        <div class="flex gap-2 items-center">
+                          <select [(ngModel)]="qualityUpdate[b.batchId].grade" class="p-1 border rounded text-xs">
+                            <option value="">Grade</option>
+                            <option *ngFor="let q of QUALITY_OPTIONS" [value]="q">{{ q }}</option>
+                          </select>
+                          <input type="number" placeholder="Confidence"
+                            [(ngModel)]="qualityUpdate[b.batchId].confidence" class="p-1 border rounded w-20 text-xs" />
+                          <button (click)="applyQualityUpdate(b.batchId)" [disabled]="loadingAction[b.batchId]"
+                            class="px-2 py-1 text-xs rounded bg-blue-600 text-white hover:bg-blue-700 transition">
+                            {{ loadingAction[b.batchId] ? 'Saving…' : 'Save' }}
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- SPLIT / MERGE -->
+                      <div class="bg-white border rounded-lg p-3">
+                        <p class="text-xs font-semibold mb-1">Split / Merge</p>
+                        <div class="flex gap-2 items-center flex-wrap">
+                          <button (click)="splitBatch(b.batchId)" [disabled]="loadingAction[b.batchId]"
+                            class="px-2 py-1 text-xs rounded bg-purple-600 text-white hover:bg-purple-700 transition">Split</button>
+                          <select [(ngModel)]="mergeTarget[b.batchId]" class="p-1 border rounded text-xs">
+                            <option value="">Merge into</option>
+                            <option *ngFor="let x of batches" [value]="x.batchId">{{ x.batchId }}</option>
+                          </select>
+                          <button (click)="mergeBatch(b.batchId)" [disabled]="loadingAction[b.batchId]"
+                            class="px-2 py-1 text-xs rounded bg-purple-600 text-white hover:bg-purple-700 transition">Merge</button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

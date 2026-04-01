@@ -1,0 +1,1 @@
+TABLE listings: listing_id, batch_id, created_at, crop_id, crop_image_url, distributor_id, distributorProfit, farmer_id, farmerProfit, marketPrice, price, quantity, status, updated_at, distributor_profit, farmer_profit, market_price

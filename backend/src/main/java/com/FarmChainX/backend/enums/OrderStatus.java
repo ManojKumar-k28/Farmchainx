@@ -1,0 +1,18 @@
+package com.FarmChainX.backend.enums;
+
+public enum OrderStatus {
+    ORDER_PLACED,
+    PLACED,
+    CONFIRMED,
+    PAID,
+    PENDING_PAYMENT,
+    PENDING_APPROVAL,
+    WAITING_FOR_WAREHOUSE,
+    ARRIVED_AT_WAREHOUSE,
+    IN_TRANSMISSION,
+    SHIPPED,
+    DELIVERED,
+    PAYMENT_COLLECTED,
+    COMPLETED,
+    CANCELLED
+}

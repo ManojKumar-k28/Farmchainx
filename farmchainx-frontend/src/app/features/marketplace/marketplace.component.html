@@ -1,0 +1,644 @@
+<div class="marketplace-container font-['Poppins'] pt-24 px-10">
+
+  <div *ngIf="loading()" class="flex flex-col items-center justify-center min-h-[60vh] gap-4">
+    <div class="w-16 h-16 border-4 border-emerald-100 border-t-emerald-600 rounded-full animate-spin"></div>
+    <p class="text-slate-500 font-black uppercase tracking-widest text-[10px]">Harvesting Marketplace Data...</p>
+  </div>
+
+  <div *ngIf="!loading()" class="animate-fade-in">
+    <!-- HERO HEADER WITH CHART -->
+    <div class="relative overflow-hidden premium-gradient rounded-[3rem] p-8 lg:p-12 mb-12 shadow-2xl shadow-emerald-900/20 flex flex-col lg:flex-row justify-between items-center gap-8">
+      <div class="relative z-10 lg:w-1/2">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="px-4 py-1.5 bg-white/20 backdrop-blur-xl border border-white/30 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-inner">
+            Verified Ecosystem
+          </span>
+          <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+          </span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight leading-none drop-shadow-lg">{{ t('market_place') }}</h1>
+        <p class="text-emerald-50 text-xl font-medium max-w-xl opacity-90 leading-relaxed">{{ t('hero_subtitle') }}</p>
+      </div>
+      
+      <!-- MINI DYNAMIC CHART -->
+      <div class="relative z-10 lg:w-1/2 flex flex-col items-end w-full">
+        <div class="text-right mb-4">
+          <p class="text-white/80 text-xs font-black uppercase tracking-[0.2em]">Live Market Index</p>
+          <div class="text-white text-3xl font-black flex items-center justify-end gap-2">
+            2,451
+            <svg class="w-6 h-6 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+        </div>
+        <div class="flex items-end gap-2 h-32 mt-4 bg-white/5 p-4 rounded-3xl backdrop-blur-sm border border-white/10 w-full max-w-sm justify-between shadow-inner">
+          <div *ngFor="let h of marketTrends()" class="w-1/12 bg-emerald-400/20 rounded-t-lg relative group h-full flex flex-col justify-end">
+            <div class="w-full bg-gradient-to-t from-emerald-400 to-emerald-300 rounded-t-lg transition-all duration-1000 origin-bottom" [style.height.%]="h"></div>
+            <div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] uppercase font-black px-2 py-1 rounded shadow-xl transition-opacity pointer-events-none z-20 whitespace-nowrap">
+              ₹{{ h * 3 | number:'1.0-0' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative element -->
+      <div class="absolute -right-20 -bottom-20 w-[40rem] h-[40rem] bg-white/10 rounded-full blur-[100px] pointer-events-none"></div>
+    </div>
+
+    <!-- CATEGORY NAVIGATION -->
+    <div class="mb-12">
+      <div class="flex items-center justify-between mb-6 px-2">
+        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Explore Categories</h3>
+        <div class="flex gap-2">
+           <button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-emerald-50 hover:text-emerald-600 transition-all cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+           </button>
+           <button class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-emerald-50 hover:text-emerald-600 transition-all cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+           </button>
+        </div>
+      </div>
+      
+      <div class="flex gap-4 overflow-x-auto pb-4 px-2 custom-scrollbar snap-x">
+        <div *ngFor="let cat of ['All Harvest', 'Vegetables', 'Grains', 'Fruits', 'Pulses', 'Spices']" 
+             (click)="search.set(cat === 'All Harvest' ? '' : cat)"
+             class="snap-start flex-shrink-0 px-8 py-4 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group relative overflow-hidden"
+             [class.active-cat]="search() === cat || (cat === 'All Harvest' && !search())">
+          <div class="absolute inset-0 bg-emerald-600 opacity-0 group-hover:opacity-10 dark-glow transition-opacity"></div>
+          <div class="flex items-center gap-4 relative z-10">
+            <span class="text-2xl">{{ cat === 'Vegetables' ? '🥦' : cat === 'Grains' ? '🌾' : cat === 'Fruits' ? '🍎' : cat === 'Pulses' ? '🫘' : cat === 'Spices' ? '🌶️' : '🌈' }}</span>
+            <span class="text-xs font-black text-slate-800 uppercase tracking-[0.1em]">{{ cat }}</span>
+          </div>
+          <!-- Selection Arrow -->
+          <div *ngIf="search() === cat || (cat === 'All Harvest' && !search())" 
+               class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-4 h-4 bg-emerald-600 rotate-45"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTERS -->
+    <div class="glass-search-bar p-4 mb-12 flex flex-wrap gap-4 items-center">
+      <div class="flex-1 min-w-[300px] relative">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+          fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="text" [placeholder]="t('search_crops')" [value]="search()"
+          (input)="search.set($any($event.target).value)"
+          class="w-full pl-12 pr-6 py-4 bg-white/50 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500 transition-all font-semibold text-slate-700 placeholder:text-slate-400 shadow-inner" />
+      </div>
+
+      <div class="flex gap-4 flex-wrap">
+        <div class="filter-group">
+          <input type="number" placeholder="Min ₹" [value]="minPrice()"
+            (input)="minPrice.set($any($event.target).valueAsNumber)" class="filter-pill" />
+        </div>
+        <div class="filter-group">
+          <input type="number" placeholder="Max ₹" [value]="maxPrice()"
+            (input)="maxPrice.set($any($event.target).valueAsNumber)" class="filter-pill" />
+        </div>
+        <select [value]="sortBy()" (change)="sortBy.set($any($event.target).value)"
+          class="filter-pill appearance-none pr-10 bg-slate-100">
+          <option value="">Sort By</option>
+          <option value="PRICE_ASC">Lowest Price</option>
+          <option value="PRICE_DESC">Highest Price</option>
+          <option value="QTY_ASC">Least Stock</option>
+          <option value="QTY_DESC">Most Stock</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- HOT SUGGESTIONS (NEW ARRIVALS) -->
+    <div class="mb-16" *ngIf="newArrivals().length > 0">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-12 h-12 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center text-2xl shadow-inner border border-red-100">🔥</div>
+        <div>
+          <h2 class="text-3xl font-black text-slate-800 tracking-tight leading-none">Hot Suggestions</h2>
+          <p class="text-slate-500 font-bold text-sm uppercase tracking-widest mt-1">Fresh Arrivals from Local Nodes</p>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="group cursor-pointer relative bg-white border border-rose-100 rounded-3xl p-6 hover:shadow-2xl hover:-translate-y-2 hover:border-rose-300 transition-all duration-300 flex items-center gap-6 overflow-hidden" 
+             *ngFor="let p of newArrivals()" (click)="buyNow(p)">
+          <div class="absolute right-0 top-0 w-32 h-32 bg-rose-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+          
+          <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-lg border border-slate-100 flex-shrink-0 relative">
+            <span class="absolute top-1 left-1 bg-rose-500 text-white text-[8px] font-black uppercase px-2 py-0.5 rounded shadow-sm z-10">NEW</span>
+            <img [src]="p.cropImageUrl" [alt]="p.cropName" loading="lazy" (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          </div>
+          <div>
+            <h3 class="text-xl font-black text-slate-800 leading-none mb-2">{{ p.cropName | translateCrop }}</h3>
+            <p class="text-rose-600 font-black text-2xl tracking-tighter mb-1">₹{{ p.price | number:'1.0-0' }} <span class="text-xs font-bold text-slate-400 opacity-80">/kg</span></p>
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest flex items-center gap-1">📍 {{ p.location }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN PRODUCTS GRID HEADER -->
+    <div class="flex items-center gap-4 mb-8 pt-8 border-t border-slate-200">
+      <div class="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center text-2xl shadow-inner border border-emerald-100">🌿</div>
+      <div>
+        <h2 class="text-3xl font-black text-slate-800 tracking-tight leading-none">Full Catalogue</h2>
+        <p class="text-slate-500 font-bold text-sm uppercase tracking-widest mt-1">All Available Verified Listings</p>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-grid gap-8">
+      <div class="product-card group" *ngFor="let p of filteredProducts()">
+        <div class="relative h-64 overflow-hidden rounded-[2rem] mb-6 shadow-xl shadow-slate-200">
+          <img [src]="p.cropImageUrl" [alt]="p.cropName" loading="lazy"
+            (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800'"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+
+          <!-- Top Badges -->
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span
+              class="px-3 py-1 bg-white/20 backdrop-blur-xl border border-white/30 text-white text-[9px] font-black uppercase tracking-widest rounded-lg">
+              {{ t('ai_grade') }} {{ p.qualityGrade }}
+            </span>
+          </div>
+
+          <!-- Bottom Price Area -->
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div class="text-white">
+              <p class="text-[10px] font-black uppercase tracking-widest opacity-70 mb-1">{{ t('verified_node') }}</p>
+              <h3 class="text-2xl font-black tracking-tight leading-none">{{ p.cropName | translateCrop }}</h3>
+            </div>
+            <div
+              class="bg-emerald-500 text-white px-4 py-2 rounded-2xl font-black text-xl shadow-lg rotate-3 group-hover:rotate-0 transition-transform">
+              ₹{{ p.price | number:'1.0-0' }}
+              <span class="text-[10px] font-bold opacity-80">/kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-2 space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <div class="flex items-center gap-2 text-slate-500">
+              <span class="w-2 h-2 rounded-full" [class]="p.quantity > 0 ? 'bg-emerald-500' : 'bg-red-500'"></span>
+              {{ p.quantity > 0 ? p.quantity + ' kg In Stock' : 'Out of Stock (' + p.quantity + ' kg remaining)' }}
+            </div>
+            <div class="text-slate-400 flex items-center gap-1">
+              📍 {{ p.location }}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button class="action-btn-primary" (click)="buyNow(p)" [disabled]="p.quantity <= 0">
+              {{ t('buy_now') }}
+            </button>
+            <button class="action-btn-secondary" (click)="addToCart(p)" [disabled]="p.quantity <= 0">
+              <span class="text-lg">🛒</span>
+            </button>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button class="utility-btn flex-1" (click)="viewAIDetails(p)" (mouseenter)="prefetchAI(p)">
+              🤖 {{ t('smart_agent') }}
+            </button>
+            <button class="utility-btn flex-1" (click)="openTrace(p.traceUrl)">
+              🌱 {{ t('trace') }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="filteredProducts().length === 0" class="py-20 text-center">
+      <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🔍</div>
+      <h3 class="text-2xl font-black text-slate-800 mb-2">No crops matches your search</h3>
+      <p class="text-slate-500">Try adjusting your filters or explore other categories.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div
+  class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 font-['Poppins']"
+  *ngIf="selectedProduct">
+  <div
+    class="bg-white/90 backdrop-blur-2xl rounded-[3rem] p-10 w-full max-w-lg shadow-2xl border border-white/50 animate-fade-in max-h-[90vh] overflow-y-auto custom-scrollbar">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h2 class="text-3xl font-black text-slate-900 leading-none mb-1">Secure Checkout</h2>
+        <p class="text-xs font-bold text-emerald-600 uppercase tracking-widest">FCX Verified Transaction</p>
+      </div>
+      <button (click)="closeCheckout()" [disabled]="paymentProcessing"
+        class="text-slate-400 hover:text-slate-600 transition-colors text-2xl">✕</button>
+    </div>
+
+    <!-- PAYMENT PROCESSING MODAL -->
+    <div *ngIf="paymentProcessing"
+      class="absolute inset-0 bg-white/95 backdrop-blur-xl z-[10] flex flex-col items-center justify-center p-8 text-center animate-fade-in rounded-[3rem]">
+
+      <!-- STEP 1: VERIFYING DETAILS -->
+      <div *ngIf="upiStep === 'DETAILS'" class="flex flex-col items-center">
+        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl">💳</span>
+        </div>
+        <h3 class="text-xl font-black text-slate-900">Initializing Secure Gateway</h3>
+        <p class="text-[10px] font-black text-emerald-800 uppercase tracking-widest animate-pulse mt-4">Securing Channel
+          for QR Generation</p>
+      </div>
+
+      <!-- STEP 2: SCAN QR -->
+      <div *ngIf="upiStep === 'QR'" class="w-full space-y-6">
+        <div class="relative group">
+          <div
+            class="absolute -inset-1 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+          </div>
+          <div class="relative bg-white p-4 rounded-2xl border-2 border-slate-100">
+            <img [src]="upiQRImage" alt="Payment QR"
+              class="w-48 h-48 mx-auto rounded-lg hover:scale-105 transition-all duration-500" />
+            <div
+              class="absolute inset-0 flex items-center justify-center bg-white/10 backdrop-blur-[1px] pointer-events-none">
+              <div class="w-40 h-1 bg-emerald-500/50 absolute top-1/2 left-0 animate-scan"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-black text-slate-900 mb-1 tracking-tighter">Scan & Pay ₹{{
+            ((checkoutForm.value?.quantity || 0) * (selectedProduct?.price || 0)) | number:'1.0-0' }}</h3>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Supported: GPay, PhonePe, Paytm</p>
+        </div>
+        <button (click)="confirmQRScan()"
+          class="w-full py-4 premium-gradient text-white font-black rounded-2xl shadow-lg shadow-emerald-900/20 hover:scale-[1.02] active:scale-95 transition-all text-xs uppercase tracking-widest">
+          Confirm Payment Completed
+        </button>
+        <p class="text-[9px] font-bold text-red-500 uppercase tracking-tighter">Do not close this window until confirmed
+        </p>
+      </div>
+
+      <!-- STEP 3: VERIFYING -->
+      <div *ngIf="upiStep === 'VERIFYING'" class="flex flex-col items-center">
+        <div class="w-20 h-20 border-8 border-emerald-100 border-t-emerald-600 rounded-full animate-spin mb-8"></div>
+        <h3 class="text-2xl font-black text-slate-900 mb-2 italic tracking-tighter">{{ paymentStep }}</h3>
+        <p class="text-[10px] font-black text-emerald-800 uppercase tracking-widest animate-pulse">Communicating with
+          Banking Gateway</p>
+      </div>
+    </div>
+
+    <form [formGroup]="checkoutForm" class="space-y-6">
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6">
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Item Summary</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-slate-800">{{ selectedProduct.cropName }}</span>
+          <span class="text-emerald-700 font-black">₹{{ selectedProduct.price | number:'1.0-0' }}/kg</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-black text-slate-500 uppercase tracking-widest px-1">Quantity (kg)</label>
+        <input type="number" formControlName="quantity" placeholder="1.0"
+          class="w-full h-14 bg-white border-2 border-slate-100 rounded-2xl px-6 font-bold text-slate-800 focus:border-emerald-500 outline-none transition-all" />
+        <div class="flex justify-between px-1">
+          <span class="text-[10px] font-bold text-slate-400">Available: {{ selectedProduct.quantity }}kg</span>
+          <span *ngIf="checkoutForm.get('quantity')?.errors?.['max']"
+            class="text-[10px] font-black text-red-500 uppercase">Limit exceeded!</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-black text-slate-500 uppercase tracking-widest px-1">Delivery Address</label>
+        <textarea formControlName="address" placeholder="Full home or office address..."
+          class="w-full h-32 bg-white border-2 border-slate-100 rounded-2xl p-6 font-semibold text-slate-800 focus:border-emerald-500 outline-none transition-all resize-none"></textarea>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-black text-slate-500 uppercase tracking-widest px-1">Contact Number</label>
+        <input type="text" formControlName="contact" placeholder="10-digit mobile number"
+          class="w-full h-14 bg-white border-2 border-slate-100 rounded-2xl px-6 font-bold text-slate-800 focus:border-emerald-500 outline-none transition-all" />
+      </div>
+
+      <div class="space-y-3">
+        <label class="text-xs font-black text-slate-500 uppercase tracking-widest px-1">Payment Method</label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex items-center gap-3 p-4 border-2 rounded-2xl cursor-pointer transition-all"
+            [class.border-emerald-500]="checkoutForm.get('paymentMethod')?.value === 'UPI'"
+            [class.bg-emerald-50]="checkoutForm.get('paymentMethod')?.value === 'UPI'">
+            <input type="radio" formControlName="paymentMethod" value="UPI" class="hidden">
+            <span class="text-xl">💳</span>
+            <div>
+              <p class="text-sm font-bold text-slate-800">UPI</p>
+              <p class="text-[9px] text-slate-500 font-bold uppercase">Pay Now</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-4 border-2 rounded-2xl cursor-pointer transition-all"
+            [class.border-emerald-500]="checkoutForm.get('paymentMethod')?.value === 'COD'"
+            [class.bg-emerald-50]="checkoutForm.get('paymentMethod')?.value === 'COD'">
+            <input type="radio" formControlName="paymentMethod" value="COD" class="hidden">
+            <span class="text-xl">💵</span>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Cash on Delivery</p>
+              <p class="text-[9px] text-slate-500 font-bold uppercase">Pay Later</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- UPI DETAILS (BEFORE FOOTER) -->
+      <div *ngIf="checkoutForm.get('paymentMethod')?.value === 'UPI'"
+        class="space-y-4 p-4 bg-emerald-50 rounded-2xl border border-emerald-100 animate-fade-in mb-6">
+        <div>
+          <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-1">Registered Phone (Linked
+            to UPI)</label>
+          <input type="text" formControlName="upiNumber" placeholder="9876543210"
+            class="w-full h-12 bg-white border-2 border-slate-100 rounded-xl px-4 font-bold text-slate-800 focus:border-emerald-500 outline-none transition-all" />
+        </div>
+        <div>
+          <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-1">UPI ID (e.g.
+            yourname@bank)</label>
+          <input type="text" formControlName="upiId" placeholder="user@okaxis"
+            class="w-full h-12 bg-white border-2 border-slate-100 rounded-xl px-4 font-bold text-slate-800 focus:border-emerald-500 outline-none transition-all" />
+        </div>
+      </div>
+
+      <!-- PRICE FOOTER -->
+      <div class="pt-6 border-t border-slate-100">
+        <div class="flex justify-between items-end mb-8">
+          <div class="text-slate-500">
+            <p class="text-[10px] font-black uppercase tracking-widest">Grand Total</p>
+            <p class="text-xs font-bold">(Excl. Delivery)</p>
+          </div>
+          <div class="text-right">
+            <span class="text-4xl font-black text-slate-900 tracking-tighter">₹{{ ((checkoutForm.value?.quantity || 0) *
+              (selectedProduct?.price || 0)) | number:'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <button (click)="placeOrder()" [disabled]="checkoutForm.invalid"
+          class="w-full py-6 premium-gradient text-white font-black rounded-3xl shadow-xl shadow-emerald-900/20 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest text-xs">
+          Confirm Secure Purchase
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SUCCESS OVERLAY (INTERNAL TO MODAL) -->
+  <div *ngIf="showSuccess"
+    class="absolute inset-0 bg-white/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-center p-10 text-center animate-fade-in rounded-[3rem]">
+
+    <div
+      class="w-24 h-24 bg-emerald-500 rounded-full flex items-center justify-center mb-8 shadow-2xl shadow-emerald-500/40 animate-bounce">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+
+    <h3 class="text-4xl font-black text-slate-900 mb-4 tracking-tight leading-none">Order Confirmed! </h3>
+    <p class="text-slate-500 font-medium mb-8 max-w-xs mx-auto">Your fresh produce has been secured. Our farmers and
+      distributors are getting ready!</p>
+
+    <div
+      class="bg-emerald-50 px-8 py-5 rounded-[2rem] border border-emerald-100 flex flex-col items-center mb-10 w-full">
+      <span class="text-[10px] font-black text-emerald-800 uppercase tracking-[0.2em] mb-1">FCX TRACKING CODE</span>
+      <span class="text-2xl font-black text-slate-900 tracking-wider">#{{ lastOrder?.trackingNumber || 'ORD-' +
+        lastOrder?.orderId }}</span>
+    </div>
+
+    <button (click)="closeSuccess(); router.navigate(['/consumer/my-orders'])"
+      class="px-10 py-4 bg-slate-900 text-white font-black rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-slate-900/20 text-xs uppercase tracking-widest mb-6">
+      Go to Order History
+    </button>
+
+    <p class="text-[10px] font-bold text-slate-400 uppercase animate-pulse">Redirecting to My Orders in 4s...</p>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div *ngIf="showToast"
+     [class]="toastType === 'success' ? 'bg-emerald-600/95' : 'bg-red-600/95'"
+     class="fixed bottom-10 right-10 z-[10000] px-8 py-5 text-white rounded-[2rem] shadow-2xl animate-fade-in flex items-center gap-4 border border-white/20 backdrop-blur-xl">
+  <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-xl">
+    {{ toastType === 'success' ? '✅' : '❌' }}
+  </div>
+  <div>
+    <p class="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">{{ toastType === 'success' ? 'Synchronized' : 'Warning' }}</p>
+    <p class="text-sm font-black">{{ toastMessage }}</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ AI INSIGHTS MODAL ═══════════════════════════ -->
+<div
+  class="fixed inset-0 bg-slate-900/60 backdrop-blur-xl flex items-center justify-center z-[9999] p-4 font-['Poppins']"
+  *ngIf="selectedAIDetails || aiLoading || aiError">
+  <div
+    class="bg-white rounded-[3rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-fade-in relative border border-white/20">
+
+    <!-- Modal Header -->
+    <div class="premium-gradient p-8 text-white relative">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 class="text-3xl font-black tracking-tight leading-none mb-2">Crop Intelligence</h2>
+          <p class="text-emerald-100/70 text-[10px] font-black uppercase tracking-widest">
+            FCX Neural Analysis · Consumer Edition
+          </p>
+        </div>
+        <button (click)="closeAI()"
+          class="text-white/60 hover:text-white transition-colors text-2xl leading-none">✕</button>
+      </div>
+      <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+    </div>
+
+    <!-- Modal Content -->
+    <div class="p-10">
+
+      <!-- LOADING STATE -->
+      <div *ngIf="aiLoading" class="flex flex-col items-center py-16 gap-5">
+        <div class="w-14 h-14 border-4 border-emerald-100 border-t-emerald-600 rounded-full animate-spin"></div>
+        <p class="text-slate-700 font-black uppercase tracking-widest text-[10px]">Analyzing crop data via Groq AI...
+        </p>
+        <p class="text-slate-400 text-[9px] uppercase tracking-widest">This may take up to 30 seconds</p>
+        <div class="w-48 h-1 bg-slate-100 rounded-full overflow-hidden mt-2">
+          <div class="h-full bg-emerald-500 animate-pulse" style="width: 70%"></div>
+        </div>
+      </div>
+
+      <!-- FALLBACK BANNER (has data but AI was unavailable) -->
+      <div *ngIf="selectedAIDetails?._isFallback && aiError"
+        class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-700 text-xs font-bold flex items-center gap-2">
+        <span class="text-base">⚠️</span> {{ aiError }}
+      </div>
+
+      <!-- ERROR (no data at all) -->
+      <div *ngIf="!aiLoading && aiError && !selectedAIDetails"
+        class="p-8 bg-red-50 border border-red-100 rounded-2xl text-red-600 text-sm font-bold text-center">
+        ⚠️ {{ aiError }}
+        <br>
+        <button (click)="closeAI()"
+          class="mt-4 px-6 py-2 bg-red-600 text-white rounded-xl text-xs font-black uppercase tracking-widest">
+          Close
+        </button>
+      </div>
+
+      <!-- AI DATA DISPLAY -->
+      <div *ngIf="selectedAIDetails && !aiLoading" class="space-y-6 max-h-[62vh] overflow-y-auto pr-2 custom-scrollbar">
+
+        <!-- TOP SPECS GRID -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="spec-item bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <span class="spec-label">Scientific Name</span>
+            <span class="spec-value italic">{{ selectedAIDetails.SCIENTIFIC_NAME || '—' }}</span>
+          </div>
+          <div class="spec-item bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <span class="spec-label">Crop Family</span>
+            <span class="spec-value">{{ selectedAIDetails.FAMILY || '—' }}</span>
+          </div>
+          <div class="spec-item bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <span class="spec-label">Calories</span>
+            <span class="spec-value text-emerald-700">{{ selectedAIDetails.CALORIES || '—' }}</span>
+          </div>
+          <div class="spec-item bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <span class="spec-label">Water Content</span>
+            <span class="spec-value">{{ selectedAIDetails.WATER_CONTENT || '—' }}</span>
+          </div>
+        </div>
+
+        <!-- NUTRITION FACTS PANEL -->
+        <div class="bg-emerald-50/60 p-6 rounded-[2rem] border border-emerald-100">
+          <p class="spec-label text-emerald-700 mb-4 block">🥗 Nutrition Facts (per 100g)</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-white p-3 rounded-xl text-center shadow-sm">
+              <p class="spec-label">Protein</p>
+              <p class="text-sm font-black text-slate-800">{{ selectedAIDetails.PROTEIN || '—' }}</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl text-center shadow-sm">
+              <p class="spec-label">Fiber</p>
+              <p class="text-sm font-black text-slate-800">{{ selectedAIDetails.FIBER || '—' }}</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl text-center shadow-sm">
+              <p class="spec-label">Carbs</p>
+              <p class="text-sm font-black text-slate-800">{{ selectedAIDetails.CARBOHYDRATES || '—' }}</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl text-center shadow-sm">
+              <p class="spec-label">Market Price</p>
+              <p class="text-sm font-black text-emerald-700">{{ selectedAIDetails.MARKET_PRICE || '—' }}</p>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div *ngIf="selectedAIDetails.VITAMINS" class="bg-white p-3 rounded-xl shadow-sm">
+              <p class="spec-label">Vitamins</p>
+              <p class="text-xs font-bold text-slate-700 leading-relaxed">{{ selectedAIDetails.VITAMINS }}</p>
+            </div>
+            <div *ngIf="selectedAIDetails.MINERALS" class="bg-white p-3 rounded-xl shadow-sm">
+              <p class="spec-label">Minerals</p>
+              <p class="text-xs font-bold text-slate-700 leading-relaxed">{{ selectedAIDetails.MINERALS }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HEALTH BENEFITS -->
+        <div class="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+          <span class="spec-label mb-3 block">💚 Health &amp; Nutritional Benefits</span>
+          <p class="text-sm text-slate-600 leading-relaxed font-semibold italic">
+            "{{ selectedAIDetails.HEALTH_BENEFITS || 'A nutritious and healthy choice.' }}"
+          </p>
+        </div>
+
+        <!-- WHY BUY THIS -->
+        <div class="bg-emerald-50/50 p-6 rounded-[2rem] border border-emerald-100">
+          <span class="spec-label mb-2 block text-emerald-700">✅ Why Buy This?</span>
+          <p class="text-sm text-emerald-900 font-bold">
+            {{ selectedAIDetails.CONSUMER_BENEFITS || 'Fresh, traceable, direct-from-farm quality assured by
+            FarmChainX.' }}
+          </p>
+        </div>
+
+        <!-- STORAGE + SHELF LIFE + SEASON -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div *ngIf="selectedAIDetails.SHELF_LIFE" class="bg-sky-50 p-4 rounded-2xl border border-sky-100">
+            <p class="spec-label text-sky-700">Shelf Life</p>
+            <p class="text-sm font-black text-sky-900">{{ selectedAIDetails.SHELF_LIFE }}</p>
+          </div>
+          <div *ngIf="selectedAIDetails.STORAGE_TIPS" class="bg-sky-50 p-4 rounded-2xl border border-sky-100">
+            <p class="spec-label text-sky-700">Storage Tips</p>
+            <p class="text-xs font-bold text-sky-900 leading-relaxed">{{ selectedAIDetails.STORAGE_TIPS }}</p>
+          </div>
+          <div *ngIf="selectedAIDetails.SEASON" class="bg-amber-50 p-4 rounded-2xl border border-amber-100">
+            <p class="spec-label text-amber-700">Best Season to Buy</p>
+            <p class="text-xs font-bold text-amber-900">{{ selectedAIDetails.SEASON }}</p>
+          </div>
+        </div>
+
+        <!-- CULINARY USES -->
+        <div *ngIf="selectedAIDetails.USES" class="bg-purple-50/50 p-5 rounded-2xl border border-purple-100">
+          <p class="spec-label mb-2 text-purple-700">🍳 Culinary Uses</p>
+          <p class="text-xs font-bold text-purple-900 leading-relaxed">{{ selectedAIDetails.USES }}</p>
+        </div>
+
+        <!-- EXPERT BUYING TIPS -->
+        <div *ngIf="selectedAIDetails.EXPERT_TIPS?.length"
+          class="bg-gradient-to-r from-emerald-600 to-green-600 p-6 rounded-[2rem] text-white shadow-lg">
+          <p class="spec-label text-emerald-100 mb-3 block">💡 Expert Buying Tips</p>
+          <ul class="space-y-2">
+            <li *ngFor="let tip of selectedAIDetails.EXPERT_TIPS"
+              class="flex items-start gap-2 text-xs font-bold text-white/90">
+              <span class="text-emerald-300 mt-0.5 shrink-0">›</span> {{ tip }}
+            </li>
+          </ul>
+        </div>
+
+        <!-- FUN FACT -->
+        <div class="bg-amber-50/50 p-6 rounded-[2rem] border border-amber-100 border-dashed">
+          <span class="spec-label mb-1 block text-amber-800">🌟 Neural Fun Fact</span>
+          <p class="text-xs text-amber-900/80 font-bold">
+            {{ selectedAIDetails.FUN_FACT || 'Every crop has a unique story — trace it on FarmChainX!' }}
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="p-6 border-t border-slate-50 flex items-center justify-between">
+      <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Powered by Groq AI · FarmChainX</p>
+      <button (click)="closeAI()"
+        class="px-8 py-3 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-black transition-all shadow-lg shadow-slate-900/10">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spec-label {
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #94a3b8;
+    margin-bottom: 4px;
+  }
+
+  .spec-value {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+</style>

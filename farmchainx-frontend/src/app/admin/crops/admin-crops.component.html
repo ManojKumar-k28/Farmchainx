@@ -1,0 +1,134 @@
+<div class="page-root animate-fade-in">
+
+  <!-- ── PAGE HEADER ── -->
+  <header class="page-header">
+    <div class="header-info">
+      <h1 class="header-title">Asset Ledger</h1>
+      <p class="header-subtitle">Real-time inventory of verified crops and batch provenance</p>
+    </div>
+    
+    <div class="header-stats hidden md:flex">
+      <div class="mini-stat">
+        <span class="mini-label">Verified Assets</span>
+        <span class="mini-value text-green-600">{{ crops().length }}</span>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-label">Inventory Sync</span>
+        <span class="mini-value text-amber-500">
+          <span class="pulse-dot"></span>
+          Synchronized
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── FILTER BAR ── -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <lucide-icon name="search" class="search-icon w-5 h-5"></lucide-icon>
+      <input type="text" placeholder="Search by crop name, type, or batch ID..." 
+             (input)="search.set($any($event.target).value)" 
+             class="search-input" />
+    </div>
+
+    <div class="filters-actions">
+      <select class="filter-select" (change)="statusFilter.set($any($event.target).value)">
+        <option value="ALL">All States</option>
+        <option value="PLANTED">In Cultivation</option>
+        <option value="HARVESTED">In Storage</option>
+        <option value="SOLD">In Transit</option>
+      </select>
+
+      <button class="btn-refresh" (click)="loadCrops()">
+        <lucide-icon name="refresh-cw" class="w-4 h-4" [class.animate-spin]="loading()"></lucide-icon>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- ── TABLE CARD ── -->
+  <div class="table-card" [class.loading]="loading()">
+    <div *ngIf="loading()" class="loading-overlay">
+       <div class="spinner"></div>
+       <span>Verifying Asset Integrity...</span>
+    </div>
+
+    <div class="table-scroll custom-scrollbar">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="pl-8">Crop Identity</th>
+            <th>Asset Type</th>
+            <th>Quantity / Price</th>
+            <th>Batch Provenance</th>
+            <th>Supply Status</th>
+            <th class="pr-8 text-right">Ledger Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of filteredCrops()" class="ledger-row">
+            
+            <!-- Crop Info -->
+            <td class="pl-8">
+              <div class="asset-cell">
+                <div class="asset-icon-box">
+                   <lucide-icon name="sprout" class="w-5 h-5"></lucide-icon>
+                </div>
+                <div class="user-info">
+                  <div class="user-primary">{{ c.cropName || 'Unnamed Asset' }}</div>
+                  <div class="user-secondary text-[9px] text-slate-400 mt-0.5 italic">Registered: {{ (c.createdAt | date:'shortDate') || 'Initial Node' }}</div>
+                </div>
+              </div>
+            </td>
+
+            <!-- Type -->
+            <td>
+              <span class="type-badge">{{ c.cropType }}</span>
+            </td>
+
+            <!-- Stats -->
+            <td>
+               <div class="stats-box">
+                  <div class="stat-main">{{ c.quantity }} Qty</div>
+                  <div class="stat-sub">₹{{ c.price }}/unit</div>
+               </div>
+            </td>
+
+            <!-- Batch -->
+            <td>
+               <span class="batch-id">{{ c.batchId || 'PENDING_NODE' }}</span>
+            </td>
+
+            <!-- Status -->
+            <td>
+              <div class="status-indicator" [class.planted]="c.status === 'PLANTED'" [class.harvested]="c.status === 'HARVESTED'" [class.sold]="c.status === 'SOLD'">
+                <span class="status-dot"></span>
+                {{ c.status }}
+              </div>
+            </td>
+
+            <!-- Actions -->
+            <td class="pr-8 text-right">
+              <div class="actions-flex justify-end gap-3">
+                <a *ngIf="c.batchId" [routerLink]="['/trace', c.batchId]" target="_blank" class="action-btn trace" title="Blockchain Trace">
+                   <lucide-icon name="link" class="w-5 h-5"></lucide-icon>
+                </a>
+                <button (click)="deleteCrop(c.cropId)" class="action-btn delete" title="Prune Record">
+                   <lucide-icon name="trash-2" class="w-5 h-5 text-red-500"></lucide-icon>
+                </button>
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredCrops().length === 0 && !loading()" class="empty-ledger">
+         <lucide-icon name="package-search" class="w-16 h-16 text-slate-200 mb-4"></lucide-icon>
+         <p class="text-slate-400 font-bold italic">No matching assets found in the current sync ledger.</p>
+      </div>
+    </div>
+  </div>
+
+</div>

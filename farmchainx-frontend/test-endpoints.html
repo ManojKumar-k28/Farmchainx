@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmChainX Backend Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .test {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌾 FarmChainX Backend Tests</h1>
+
+    <div>
+        <label>Farmer ID: <input type="text" id="farmerId" value="farmer1" /></label>
+        <label>Batch ID: <input type="text" id="batchId" placeholder="e.g., FCX-TOM-260207-1234" /></label>
+    </div>
+
+    <button onclick="testBatches()">Test Get Batches</button>
+    <button onclick="testCrops()">Test Get Crops</button>
+    <button onclick="testTrace()">Test Get Trace</button>
+    <button onclick="testAll()">Test All</button>
+    <button onclick="clearResults()">Clear Results</button>
+
+    <div id="results"></div>
+
+    <script>
+        const BASE_URL = 'http://localhost:8080/api/v1';
+        const resultsDiv = document.getElementById('results');
+
+        function clearResults() {
+            resultsDiv.innerHTML = '';
+        }
+
+        async function testEndpoint(name, url) {
+            const div = document.createElement('div');
+            div.className = 'test';
+            div.innerHTML = `<h3>Testing: ${name}</h3><p>URL: ${url}</p><p>⏳ Loading...</p>`;
+            resultsDiv.appendChild(div);
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (response.ok) {
+                    div.className = 'test success';
+                    div.innerHTML = `
+                        <h3>✅ ${name}</h3>
+                        <p><strong>Status:</strong> ${response.status} OK</p>
+                        <p><strong>URL:</strong> ${url}</p>
+                        <p><strong>Data Count:</strong> ${Array.isArray(data.data) ? data.data.length : 'N/A'}</p>
+                        <details>
+                            <summary>View Response</summary>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </details>
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                div.className = 'test error';
+                div.innerHTML = `
+                    <h3>❌ ${name}</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p><strong>URL:</strong> ${url}</p>
+                    <p>Backend might not be running or CORS issue</p>
+                `;
+            }
+        }
+
+        async function testBatches() {
+            const farmerId = document.getElementById('farmerId').value;
+            await testEndpoint(
+                'Get Batches by Farmer',
+                `${BASE_URL}/batches?farmerId=${farmerId}`
+            );
+        }
+
+        async function testCrops() {
+            const farmerId = document.getElementById('farmerId').value;
+            await testEndpoint(
+                'Get Crops by Farmer',
+                `${BASE_URL}/crops?farmerId=${farmerId}`
+            );
+        }
+
+        async function testTrace() {
+            const batchId = document.getElementById('batchId').value;
+            if (!batchId) {
+                alert('Please enter a Batch ID first');
+                return;
+            }
+            await testEndpoint(
+                'Get Batch Trace',
+                `${BASE_URL}/batches/${batchId}/trace`
+            );
+        }
+
+        async function testAll() {
+            clearResults();
+            await testBatches();
+            await testCrops();
+            const batchId = document.getElementById('batchId').value;
+            if (batchId) {
+                await testTrace();
+            }
+        }
+    </script>
+</body>
+
+</html>

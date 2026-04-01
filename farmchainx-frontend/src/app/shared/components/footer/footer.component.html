@@ -1,0 +1,9 @@
+<footer class="farmchainx-footer">
+  <div class="footer-bottom">
+    <p class="copyright">© {{ year }} FarmChainX Global Labs. Built for the Earth.</p>
+  </div>
+
+  <app-contact-form *ngIf="showContactForm" [userType]="userType" [userId]="userId" [userName]="userName"
+    (close)="closeContact()">
+  </app-contact-form>
+</footer>

@@ -1,0 +1,353 @@
+<div class="animate-fade-in" *ngIf="distributorId(); else loginMsg">
+  <!-- DYNAMIC BACKGROUND -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[120px] rounded-full animate-pulse"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 blur-[120px] rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+  </div>
+
+  <div class="relative z-10 space-y-10">
+    <!-- HEADER & STATS -->
+    <header class="mb-12 animate-slide-up">
+      <div class="flex flex-col lg:flex-row justify-between items-stretch gap-8 mb-10">
+        <div class="flex-1">
+          <h1 class="text-4xl lg:text-6xl font-black text-slate-900 tracking-tighter mb-4 italic">Logistics Command</h1>
+          <p class="text-slate-500 font-bold italic max-w-xl text-lg mt-2">Real-time supply chain synchronization and commission tracking.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200/60 p-8 rounded-[2.5rem] shadow-2xl shadow-slate-200/40 relative group overflow-hidden flex flex-col md:flex-row items-center gap-8 min-w-[400px]">
+          <div class="relative z-10 flex-shrink-0">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3 opacity-50">Total Commission</p>
+            <div class="flex items-end space-x-4">
+              <span class="text-5xl font-black text-slate-900 tracking-tighter">₹{{ totalEarnings() | number:'1.0-0' }}</span>
+              <div class="mb-2 px-3 py-1 bg-emerald-100 text-emerald-600 text-[10px] font-black rounded-lg border border-emerald-200/50">
+                +20/order
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 h-24 w-full relative group-hover:scale-105 transition-transform duration-500">
+            <canvas baseChart
+              [type]="'line'"
+              [data]="earningsChartData()"
+              [options]="{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false } },
+                elements: { 
+                  line: { tension: 0.4, borderColor: '#10b981', borderWidth: 4, fill: true, backgroundColor: 'rgba(16, 185, 129, 0.1)' },
+                  point: { radius: 0 }
+                }
+              }">
+            </canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL TABS -->
+      <div class="flex gap-4 border-b border-slate-200/60 pb-1 overflow-x-auto custom-scrollbar">
+        <button (click)="onTabChange('BATCHES')" 
+                class="px-10 py-5 font-black uppercase tracking-[0.2em] text-[10px] rounded-t-2xl transition-all border-b-4 flex items-center gap-3"
+                [ngClass]="tab() === 'BATCHES' ? 'text-emerald-600 border-emerald-600 bg-emerald-50/50' : 'text-slate-400 border-transparent hover:text-slate-700 hover:bg-slate-50'">
+          <lucide-icon name="shield-check" class="w-4 h-4"></lucide-icon>
+          {{ t('pending_intake') }}
+        </button>
+        <button (click)="onTabChange('ORDERS')" 
+                class="px-10 py-5 font-black uppercase tracking-[0.2em] text-[10px] rounded-t-2xl transition-all border-b-4 flex items-center gap-3"
+                [ngClass]="tab() === 'ORDERS' ? 'text-blue-600 border-blue-600 bg-blue-50/50' : 'text-slate-400 border-transparent hover:text-slate-700 hover:bg-slate-50'">
+          <lucide-icon name="truck" class="w-4 h-4"></lucide-icon>
+          {{ t('transit_flow') }}
+        </button>
+        <button (click)="onTabChange('HISTORY')" 
+                class="px-10 py-5 font-black uppercase tracking-[0.2em] text-[10px] rounded-t-2xl transition-all border-b-4 flex items-center gap-3"
+                [ngClass]="tab() === 'HISTORY' ? 'text-purple-600 border-purple-600 bg-purple-50/50' : 'text-slate-400 border-transparent hover:text-slate-700 hover:bg-slate-50'">
+          <lucide-icon name="history" class="w-4 h-4"></lucide-icon>
+          {{ t('audit_history') }}
+        </button>
+        <button (click)="onTabChange('ANALYTICS')" 
+                class="px-10 py-5 font-black uppercase tracking-[0.2em] text-[10px] rounded-t-2xl transition-all border-b-4 flex items-center gap-3"
+                [ngClass]="tab() === 'ANALYTICS' ? 'text-amber-600 border-amber-600 bg-amber-50/50' : 'text-slate-400 border-transparent hover:text-slate-700 hover:bg-slate-50'">
+          <lucide-icon name="bar-chart-3" class="w-4 h-4"></lucide-icon>
+          {{ t('analytics') }}
+        </button>
+        <button (click)="onTabChange('APPROVED_CROPS')" 
+                class="px-10 py-5 font-black uppercase tracking-[0.2em] text-[10px] rounded-t-2xl transition-all border-b-4 flex items-center gap-3"
+                [ngClass]="tab() === 'APPROVED_CROPS' ? 'text-emerald-700 border-emerald-700 bg-emerald-50/50' : 'text-slate-400 border-transparent hover:text-slate-700 hover:bg-slate-50'">
+          <lucide-icon name="leaf" class="w-4 h-4"></lucide-icon>
+          {{ t('approved_crops') }}
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="animate-slide-up pb-20">
+      <!-- BATCHES -->
+      <ng-container *ngIf="tab() === 'BATCHES'">
+        <div class="space-y-12">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter flex items-center">
+              <span class="w-8 h-1 bg-emerald-500 mr-4 rounded-full"></span>
+              Verification Pipeline
+            </h2>
+            <button (click)="refreshAll()" class="p-3 bg-white border border-slate-100 rounded-xl hover:bg-emerald-50 transition-all shadow-sm">
+               <lucide-icon name="refresh-cw" class="w-5 h-5 text-slate-400" [class.animate-spin]="loading()"></lucide-icon>
+            </button>
+          </div>
+
+          <div *ngIf="pendingBatches().length" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <app-batch-card *ngFor="let b of pendingBatches(); let i = index" 
+              [batch]="b" (approve)="approveBatch($event)"
+              (reject)="rejectBatch($event)" (trace)="goToTrace($event)"
+              class="hover:-translate-y-4 transition-all duration-700 hover:shadow-2xl hover:shadow-emerald-500/10">
+            </app-batch-card>
+          </div>
+
+          <div *ngIf="!pendingBatches().length && !loading()" class="py-40 text-center bg-white/50 backdrop-blur-sm rounded-[3rem] border-2 border-dashed border-slate-200">
+            <div class="text-6xl mb-8 opacity-20">🛡️</div>
+            <h3 class="text-xl font-black text-slate-400 italic">No assets currently awaiting authentication.</h3>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- LIVE ORDERS -->
+      <ng-container *ngIf="tab() === 'ORDERS'">
+        <div class="space-y-12">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter flex items-center">
+              <span class="w-8 h-1 bg-blue-500 mr-4 rounded-full"></span>
+              Active Transit Flow
+            </h2>
+          </div>
+
+          <div *ngIf="!liveOrders().length" class="py-40 text-center">
+            <div class="text-6xl mb-8 opacity-10">🚚</div>
+            <h3 class="text-2xl font-black text-slate-300 uppercase tracking-widest italic">Logistics Queue Empty</h3>
+          </div>
+
+          <div *ngIf="liveOrders().length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div *ngFor="let order of liveOrders(); let i = index" class="group bg-white border border-slate-100 rounded-[2.5rem] p-8 hover:border-blue-500/30 transition-all shadow-xl shadow-slate-200/30 overflow-hidden relative">
+              <div class="absolute -right-8 -bottom-8 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all"></div>
+              
+              <div class="flex justify-between items-start relative z-10 border-b border-slate-50 pb-6 mb-4">
+                <div class="flex items-center space-x-4">
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center text-3xl">
+                    <img *ngIf="order.cropImageUrl" [src]="getImageUrl(order)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"/>
+                    <span *ngIf="!order.cropImageUrl">📦</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-black text-slate-800 truncate max-w-[150px] leading-tight mb-1">{{ order.cropName }}</h3>
+                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">{{ order.orderCode }}</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="text-2xl font-black text-blue-600 leading-none mb-2">₹{{ order.totalAmount | number:'1.0-0' }}</span>
+                </div>
+              </div>
+
+              <!-- PROGRESS -->
+              <div class="pt-2 mb-2">
+                <div class="flex justify-between text-[8px] font-black text-slate-400 uppercase tracking-widest mb-3 opacity-50">
+                  <span>Origin</span>
+                  <span>Destination</span>
+                </div>
+                <div class="h-2 bg-slate-50 rounded-full relative overflow-hidden border border-slate-100">
+                  <div class="h-full bg-blue-500 rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]" [style.width.%]="getOrderProgress(order.status)"></div>
+                </div>
+                <div class="text-[10px] font-black text-blue-600 mt-4 text-center tracking-widest uppercase italic">
+                  ● {{ order.status.replace('_', ' ') }}
+                </div>
+              </div>
+
+              <!-- DETAILS -->
+              <div class="grid grid-cols-2 gap-4 py-5 border-y border-slate-50 my-6">
+                <div>
+                  <p class="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1 opacity-50">Target</p>
+                  <p class="text-[10px] font-bold text-slate-700 line-clamp-2 italic">{{ order.deliveryAddress }}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1 opacity-50">Checkpoint</p>
+                  <p class="text-[10px] font-bold text-blue-600 italic">
+                    📍 {{ order.transitLocation || order.warehouseLocation || 'Pending Scan' }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- ACTIONS -->
+              <div class="flex flex-col gap-3">
+                <button *ngIf="order.status === 'PAID' || order.status === 'PENDING_PAYMENT'"
+                  class="w-full bg-blue-600 text-white text-[10px] font-black py-4 rounded-2xl transition-all shadow-xl shadow-blue-900/10 hover:bg-slate-900 flex items-center justify-center gap-2 uppercase tracking-widest"
+                  (click)="updateLogisticsStatus(order, 'CONFIRMED')">
+                  Accept Cargo ➜
+                </button>
+
+                <button *ngIf="['CONFIRMED', 'WAITING_FOR_WAREHOUSE', 'ARRIVED_AT_WAREHOUSE', 'IN_TRANSMISSION', 'SHIPPED'].includes(order.status)"
+                  class="w-full bg-slate-900 text-white text-[10px] font-black py-4 rounded-2xl transition-all shadow-xl shadow-slate-900/10 hover:bg-emerald-600 flex items-center justify-center gap-2 uppercase tracking-widest"
+                  (click)="processNextLogisticsStep(order)">
+                  {{ getNextStepName(order.status) }} ➜
+                </button>
+
+                <button *ngIf="order.status === 'DELIVERED' && order.paymentMethod === 'COD' && order.paymentStatus !== 'COLLECTED'"
+                  class="w-full bg-emerald-700 text-white text-[10px] font-black py-4 rounded-2xl transition-all shadow-xl shadow-emerald-900/10 hover:bg-slate-900 uppercase tracking-widest"
+                  (click)="confirmPayment(order)">Finalize COD Payment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- HISTORY -->
+      <ng-container *ngIf="tab() === 'HISTORY'">
+        <div class="space-y-12">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter flex items-center">
+              <span class="w-8 h-1 bg-purple-500 mr-4 rounded-full"></span>
+              Verification Logs
+            </h2>
+          </div>
+          
+          <div class="bg-white rounded-[3rem] border border-slate-200/60 shadow-2xl shadow-slate-200/40 overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/50 border-b border-slate-100">
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50">Date</th>
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50">Asset Node</th>
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50">Destination City</th>
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50 text-center">Status</th>
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50 text-right">Value</th>
+                  <th class="px-8 py-6 text-[10px] font-black text-slate-400 uppercase tracking-widest opacity-50 text-center">Protocol</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50">
+                <tr *ngFor="let order of historyOrders()" class="group hover:bg-slate-50/30 transition-colors">
+                  <td class="px-8 py-6 text-[11px] font-bold text-slate-500 italic uppercase">
+                    {{ order.createdAt | date:'dd MMM yy' }}
+                  </td>
+                  <td class="px-8 py-6">
+                    <div class="flex items-center gap-4">
+                      <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-100 bg-white shadow-sm flex-shrink-0">
+                        <img [src]="getImageUrl(order)" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                      </div>
+                      <span class="text-xs font-black text-slate-800 uppercase tracking-tight">{{ order.cropName }}</span>
+                    </div>
+                  </td>
+                  <td class="px-8 py-6">
+                    <div class="flex flex-col">
+                      <span class="text-xs font-black text-slate-900 tracking-tight">{{ order.destinationCity || 'FCX HUB' }}</span>
+                      <span class="text-[9px] font-bold text-slate-400 uppercase truncate max-w-[150px] italic">{{ order.deliveryAddress }}</span>
+                    </div>
+                  </td>
+                  <td class="px-8 py-6 text-center">
+                    <span class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border italic"
+                          [ngClass]="order.status === 'COMPLETED' || order.status === 'DELIVERED' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-red-50 text-red-600 border-red-100'">
+                      {{ order.status }}
+                    </span>
+                  </td>
+                  <td class="px-8 py-6 text-right font-black text-slate-900 tracking-tighter text-sm">
+                    ₹{{ order.totalAmount | number:'1.0-0' }}
+                  </td>
+                  <td class="px-8 py-6 text-center">
+                    <button (click)="goToTrace(order.batchId || order.id)" 
+                            class="w-10 h-10 rounded-xl bg-slate-50 text-slate-400 border border-slate-100 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all shadow-sm">
+                      🔍
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            
+            <div *ngIf="!historyOrders().length" class="py-40 text-center">
+              <h3 class="text-xl font-black text-slate-400 italic">No historical logs found.</h3>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- ANALYTICS -->
+      <ng-container *ngIf="tab() === 'ANALYTICS'">
+        <div class="space-y-12" *ngIf="report()">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter flex items-center">
+              <span class="w-8 h-1 bg-amber-500 mr-4 rounded-full shadow-[0_0_15px_#f59e0b]"></span>
+              Performance Insights
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/30">
+              <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2 opacity-50">Logistics Health</p>
+              <h3 class="text-5xl font-black text-slate-900 tracking-tighter">{{ report()?.keyMetrics?.['successRate'] | number:'1.0-0' }}%</h3>
+              <div class="mt-5 flex items-center gap-2 text-emerald-600 text-xs font-black italic">
+                <lucide-icon name="trending-up" class="w-4 h-4"></lucide-icon>
+                <span>OPTIMAL SYNC</span>
+              </div>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/30">
+              <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2 opacity-50">Total Handled</p>
+              <h3 class="text-5xl font-black text-slate-900 tracking-tighter">{{ report()?.keyMetrics?.['totalHandled'] }}</h3>
+              <div class="mt-5 flex items-center gap-2 text-blue-600 text-xs font-black italic">
+                <lucide-icon name="shield-check" class="w-4 h-4"></lucide-icon>
+                <span>VERIFIED ON CHAIN</span>
+              </div>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/30">
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2 opacity-50">Tier Status</p>
+                <h3 class="text-5xl font-black text-slate-900 tracking-tighter">ELITE</h3>
+                <div class="mt-5 flex items-center gap-2 text-amber-600 text-xs font-black italic">
+                  <lucide-icon name="check-circle" class="w-4 h-4"></lucide-icon>
+                  <span>100% RELIABILITY</span>
+                </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="bg-white p-12 rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/30">
+              <h4 class="text-xl font-black text-slate-900 mb-10 italic uppercase tracking-tighter">Commission Growth</h4>
+              <div class="h-[350px] relative">
+                <canvas baseChart [data]="commissionChartData()" [options]="commonChartOptions" [type]="'line'"></canvas>
+              </div>
+            </div>
+            <div class="bg-white p-12 rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/30">
+              <h4 class="text-xl font-black text-slate-900 mb-10 italic uppercase tracking-tighter">Volume Mix</h4>
+              <div class="h-[350px] relative">
+                <canvas baseChart [data]="statusChartData()" [options]="doughnutOptions" [type]="'doughnut'"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- APPROVED CROPS LIST -->
+      <ng-container *ngIf="tab() === 'APPROVED_CROPS'">
+        <div class="space-y-12">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-black text-slate-800 italic uppercase tracking-tighter flex items-center">
+              <span class="w-8 h-1 bg-emerald-700 mr-4 rounded-full shadow-[0_0_15px_rgba(5,150,105,0.4)]"></span>
+              Verified Asset Archive
+            </h2>
+          </div>
+
+          <div *ngIf="approvedBatches().length" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <app-batch-card *ngFor="let b of approvedBatches(); let i = index" 
+              [batch]="b" [readOnly]="true" (trace)="goToTrace($event)"
+              class="hover:-translate-y-4 transition-all duration-700 hover:shadow-2xl hover:shadow-emerald-500/10">
+            </app-batch-card>
+          </div>
+
+          <div *ngIf="!approvedBatches().length && !loading()" class="py-40 text-center bg-white/50 backdrop-blur-sm rounded-[3rem] border-2 border-dashed border-slate-200">
+            <div class="text-6xl mb-8 opacity-20">🌿</div>
+            <h3 class="text-xl font-black text-slate-400 italic font-['Outfit']">No approved crops in the biological archive.</h3>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<ng-template #loginMsg>
+  <div class="py-40 text-center">
+    <div class="w-32 h-32 bg-slate-100 rounded-[3rem] flex items-center justify-center text-6xl mx-auto mb-10 shadow-xl shadow-slate-200/50">🛡️</div>
+    <h1 class="text-5xl font-black text-slate-900 tracking-tighter mb-4">ACCESS RESTRICTED</h1>
+    <p class="text-slate-500 font-bold italic text-lg mb-12">Please authenticate with your distributor credentials.</p>
+    <button routerLink="/login" class="px-16 py-6 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-xs shadow-2xl shadow-slate-900/20 hover:bg-emerald-600 transition-all">Sign In Node ➜</button>
+  </div>
+</ng-template>

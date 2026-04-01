@@ -1,0 +1,278 @@
+<div class="ai-assistant-container">
+  <div class="ai-main-wrapper">
+
+    <!-- HERO HEADER -->
+    <div class="ai-hero">
+      <div class="ai-hero-nav">
+        <a routerLink="/consumer/dashboard" class="nav-btn-secondary">
+          <span>🛍️</span> Dashboard
+        </a>
+        <button (click)="goBack()" class="nav-btn-close">✕ Close</button>
+      </div>
+
+      <div class="ai-hero-content">
+        <div class="ai-hero-icon">
+          <span class="icon-text">🤖</span>
+        </div>
+        <div>
+          <h1 class="ai-hero-title">
+            Nutrition <span class="highlight">AI</span> Assistant
+          </h1>
+          <p class="ai-hero-subtitle">
+            Discover vitamins, minerals, and health benefits of any crop — powered by AI
+          </p>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <form [formGroup]="cropForm" (ngSubmit)="onSubmit()" class="ai-search-form">
+        <div class="ai-search-wrapper">
+          <input type="text" formControlName="cropName" placeholder="🔍 Search any crop (Wheat, Tomato, Mango...)"
+            class="ai-search-input" (keydown.enter)="$event.preventDefault(); onSubmit()">
+          <button type="submit" [disabled]="loading || cropForm.invalid" class="ai-search-btn">
+            {{ loading ? '⏳ Analyzing...' : '🧠 Ask AI' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- QUICK SUGGESTIONS -->
+      <div class="ai-suggestions">
+        <h3 class="suggestions-title">🌱 Quick Picks</h3>
+        <div class="suggestions-grid">
+          <button *ngFor="let crop of exampleCrops" (click)="selectExampleCrop(crop.name)" [disabled]="loading"
+            class="suggestion-chip">
+            <span class="chip-emoji">{{ crop.emoji }}</span>
+            <span class="chip-label">{{ crop.name }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="error" class="ai-error-banner">
+      <div class="error-content">❌ {{ error }}</div>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="ai-loading-card">
+      <div class="loading-spinner"></div>
+      <div class="loading-text-group">
+        <p class="loading-title">AI is analyzing nutritional data...</p>
+        <p class="loading-subtitle">Extracting vitamins, minerals & health benefits</p>
+      </div>
+    </div>
+
+    <!-- AI RESPONSE -->
+    <div *ngIf="response && !loading && !error" class="ai-results-section">
+
+      <!-- RESULT HEADER -->
+      <div class="result-header">
+        <div class="result-header-left">
+          <h2 class="result-crop-name">🌾 {{ response.cropName }}</h2>
+          <span class="result-badge success">
+            ✨ AI Generated Insights
+          </span>
+        </div>
+      </div>
+
+      <!-- ===== NUTRITION SECTION ===== -->
+      <div class="section-card nutrition-card"
+        *ngIf="nutritionData?.calories || nutritionData?.protein || nutritionData?.fiber || nutritionData?.carbohydrates || nutritionData?.water_content">
+        <div class="section-header">
+          <div class="section-icon nutrition-icon">🧬</div>
+          <div>
+            <h3 class="section-title">Nutritional Profile</h3>
+            <p class="section-subtitle">Per 100g serving analysis</p>
+          </div>
+        </div>
+
+        <div class="nutrition-grid">
+          <div class="nutrition-item" *ngIf="nutritionData?.calories">
+            <div class="nutrition-icon-small">🔥</div>
+            <div class="nutrition-label">Calories</div>
+            <div class="nutrition-value">{{ nutritionData.calories }}</div>
+          </div>
+          <div class="nutrition-item" *ngIf="nutritionData?.protein">
+            <div class="nutrition-icon-small">💪</div>
+            <div class="nutrition-label">Protein</div>
+            <div class="nutrition-value">{{ nutritionData.protein }}</div>
+          </div>
+          <div class="nutrition-item" *ngIf="nutritionData?.fiber">
+            <div class="nutrition-icon-small">🌿</div>
+            <div class="nutrition-label">Fiber</div>
+            <div class="nutrition-value">{{ nutritionData.fiber }}</div>
+          </div>
+          <div class="nutrition-item" *ngIf="nutritionData?.carbohydrates">
+            <div class="nutrition-icon-small">⚡</div>
+            <div class="nutrition-label">Carbs</div>
+            <div class="nutrition-value">{{ nutritionData.carbohydrates }}</div>
+          </div>
+          <div class="nutrition-item" *ngIf="nutritionData?.water_content">
+            <div class="nutrition-icon-small">💧</div>
+            <div class="nutrition-label">Water</div>
+            <div class="nutrition-value">{{ nutritionData.water_content }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== VITAMINS & MINERALS ===== -->
+      <div class="vitamins-minerals-row" *ngIf="nutritionData?.vitamins || nutritionData?.minerals">
+        <div class="section-card vitamin-card" *ngIf="nutritionData?.vitamins">
+          <div class="section-header">
+            <div class="section-icon vitamin-icon">💊</div>
+            <div>
+              <h3 class="section-title">Vitamins</h3>
+              <p class="section-subtitle">Essential micronutrients</p>
+            </div>
+          </div>
+          <div class="highlight-content vitamin-content">
+            {{ nutritionData.vitamins }}
+          </div>
+        </div>
+
+        <div class="section-card mineral-card" *ngIf="nutritionData?.minerals">
+          <div class="section-header">
+            <div class="section-icon mineral-icon">⚗️</div>
+            <div>
+              <h3 class="section-title">Minerals</h3>
+              <p class="section-subtitle">Key mineral composition</p>
+            </div>
+          </div>
+          <div class="highlight-content mineral-content">
+            {{ nutritionData.minerals }}
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ANTIOXIDANTS ===== -->
+      <div class="section-card antioxidant-card" *ngIf="nutritionData?.antioxidants">
+        <div class="section-header">
+          <div class="section-icon antioxidant-icon">🛡️</div>
+          <div>
+            <h3 class="section-title">Antioxidants</h3>
+            <p class="section-subtitle">Disease-fighting compounds</p>
+          </div>
+        </div>
+        <div class="highlight-content antioxidant-content">
+          {{ nutritionData.antioxidants }}
+        </div>
+      </div>
+
+      <!-- ===== HEALTH BENEFITS ===== -->
+      <div class="section-card benefits-card" *ngIf="consumerData?.health_benefits">
+        <div class="section-header">
+          <div class="section-icon benefits-icon">❤️</div>
+          <div>
+            <h3 class="section-title">Health Benefits</h3>
+            <p class="section-subtitle">Why this crop is good for you</p>
+          </div>
+        </div>
+        <div class="benefits-text">
+          "{{ consumerData.health_benefits }}"
+        </div>
+      </div>
+
+      <!-- ===== CONSUMER INFO GRID ===== -->
+      <div class="consumer-info-grid"
+        *ngIf="consumerData?.best_season || consumerData?.shelf_life || consumerData?.market_price || consumerData?.uses">
+        <div class="info-tile" *ngIf="consumerData?.best_season">
+          <div class="tile-icon">📅</div>
+          <div class="tile-label">Best Season</div>
+          <div class="tile-value">{{ consumerData.best_season }}</div>
+        </div>
+        <div class="info-tile" *ngIf="consumerData?.shelf_life">
+          <div class="tile-icon">⏱️</div>
+          <div class="tile-label">Shelf Life</div>
+          <div class="tile-value">{{ consumerData.shelf_life }}</div>
+        </div>
+        <div class="info-tile" *ngIf="consumerData?.market_price">
+          <div class="tile-icon">💰</div>
+          <div class="tile-label">Market Price</div>
+          <div class="tile-value">{{ consumerData.market_price }}</div>
+        </div>
+        <div class="info-tile" *ngIf="consumerData?.uses">
+          <div class="tile-icon">🍳</div>
+          <div class="tile-label">Uses</div>
+          <div class="tile-value">{{ consumerData.uses }}</div>
+        </div>
+      </div>
+
+      <!-- ===== STORAGE & TIPS ===== -->
+      <div class="tips-row" *ngIf="consumerData?.storage_tips || expertTips.length > 0">
+        <div class="section-card storage-card" *ngIf="consumerData?.storage_tips">
+          <div class="section-header">
+            <div class="section-icon storage-icon">📦</div>
+            <div>
+              <h3 class="section-title">Storage Tips</h3>
+              <p class="section-subtitle">Keep it fresh longer</p>
+            </div>
+          </div>
+          <div class="storage-text">{{ consumerData.storage_tips }}</div>
+        </div>
+
+        <div class="section-card tips-card" *ngIf="expertTips.length > 0">
+          <div class="section-header">
+            <div class="section-icon tips-icon">💡</div>
+            <div>
+              <h3 class="section-title">Buying Tips</h3>
+              <p class="section-subtitle">Expert recommendations</p>
+            </div>
+          </div>
+          <ul class="tips-list">
+            <li *ngFor="let tip of expertTips" class="tip-item">
+              <span class="tip-bullet">✓</span> {{ tip }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== ORIGIN INFO ===== -->
+      <div class="section-card origin-card"
+        *ngIf="farmingData?.scientific_name || farmingData?.family || farmingData?.type || farmingData?.soil_type">
+        <div class="section-header">
+          <div class="section-icon origin-icon">🌍</div>
+          <div>
+            <h3 class="section-title">Origin & Classification</h3>
+            <p class="section-subtitle">Agricultural sourcing data</p>
+          </div>
+        </div>
+        <div class="origin-grid">
+          <div class="origin-item" *ngIf="farmingData?.scientific_name">
+            <span class="origin-label">Scientific Name</span>
+            <span class="origin-value italic">{{ farmingData.scientific_name }}</span>
+          </div>
+          <div class="origin-item" *ngIf="farmingData?.family">
+            <span class="origin-label">Family</span>
+            <span class="origin-value">{{ farmingData.family }}</span>
+          </div>
+          <div class="origin-item" *ngIf="farmingData?.type">
+            <span class="origin-label">Type</span>
+            <span class="origin-value">{{ farmingData.type }}</span>
+          </div>
+          <div class="origin-item" *ngIf="farmingData?.soil_type">
+            <span class="origin-label">Soil Type</span>
+            <span class="origin-value">{{ farmingData.soil_type }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FUN FACT ===== -->
+      <div class="section-card funfact-card" *ngIf="consumerData?.fun_fact">
+        <div class="funfact-inner">
+          <span class="funfact-emoji">🧠</span>
+          <div>
+            <span class="funfact-label">Did You Know?</span>
+            <p class="funfact-text">{{ consumerData.fun_fact }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOOTER ===== -->
+      <div class="result-footer">
+        <div>🔗 Source: FCX AI Engine (Powered by Groq)</div>
+        <div>💬 {{ response.message }}</div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,246 @@
+<div class="dashboard-root animate-fade-in">
+
+  <!-- ── DASHBOARD HEADER (Command Center style from User) ── -->
+  <header class="dashboard-header mb-14">
+    <div class="flex justify-between items-end mb-10">
+      <div>
+        <h1 class="header-title">Command Center</h1>
+        <p class="header-subtitle">Surveillance and ledger management</p>
+      </div>
+
+      <div class="sync-status text-right">
+        <span class="sync-label">Node Status</span>
+        <span class="sync-value">
+          <span class="pulse-dot"></span>
+          Real-time
+        </span>
+      </div>
+    </div>
+
+    <!-- TAB NAV -->
+    <nav class="tab-nav">
+      <button *ngFor="let tab of ['OVERVIEW', 'USERS', 'REPORTS']"
+              (click)="setActiveTab(tab)"
+              class="tab-btn"
+              [class.active]="activeTab() === tab">
+        {{ tab }}
+      </button>
+    </nav>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="dashboard-content">
+
+    <!-- ───── OVERVIEW ───── -->
+    <div *ngIf="activeTab() === 'OVERVIEW'" class="tab-panel">
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <!-- Users -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon indigo">
+              <lucide-icon name="users" class="w-5 h-5"></lucide-icon>
+            </div>
+            <span class="stat-badge green">+12.5%</span>
+          </div>
+          <p class="stat-label">Global User Base</p>
+          <h3 class="stat-value">{{ totalUsers() }}</h3>
+          <div class="stat-footer">Target: 1,000 Nodes Verified</div>
+        </div>
+
+        <!-- Admins -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon purple">
+              <lucide-icon name="shield-check" class="w-5 h-5"></lucide-icon>
+            </div>
+            <span class="stat-badge neutral">Active</span>
+          </div>
+          <p class="stat-label">Authorized Admins</p>
+          <h3 class="stat-value">{{ adminCount() }}</h3>
+          <div class="stat-footer">Security clearance verified</div>
+        </div>
+
+        <!-- Crops -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon green">
+              <lucide-icon name="sprout" class="w-5 h-5"></lucide-icon>
+            </div>
+            <span class="stat-badge amber">Growing</span>
+          </div>
+          <p class="stat-label">Platform Asset Count</p>
+          <h3 class="stat-value">{{ totalCrops() }}</h3>
+          <div class="stat-footer">Availability across all nodes</div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS CARD -->
+      <div class="analytics-card mt-14">
+        <div class="analytics-header">
+          <div>
+            <h3 class="analytics-title">Ledger Market Analytics</h3>
+            <p class="analytics-subtitle">Role-based density and volume concentration</p>
+          </div>
+          <div class="legend-dots">
+            <span class="legend-dot" style="background:#4f46e5"></span>
+            <span class="legend-dot" style="background:#059669"></span>
+            <span class="legend-dot" style="background:#7c3aed"></span>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- Bar Chart -->
+          <div class="chart-section">
+            <div class="chart-label-row">
+              <span class="chart-label">Volume Concentration</span>
+              <span class="chart-type-tag indigo">Bar Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas baseChart [data]="volumeChartConfig.data" [options]="volumeChartConfig.options" [type]="'bar'"></canvas>
+            </div>
+          </div>
+
+          <!-- Donut Chart -->
+          <div class="chart-section">
+            <div class="chart-label-row">
+              <span class="chart-label">Platform Distribution</span>
+              <span class="chart-type-tag green">Donut Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas baseChart [data]="orderChartConfig.data" [options]="orderChartConfig.options" [type]="'doughnut'"></canvas>
+              <div class="donut-center">
+                <span class="donut-value">{{ totalUsers() }}</span>
+                <span class="donut-label">Total Nodes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── USERS ───── -->
+    <div *ngIf="activeTab() === 'USERS'" class="tab-panel">
+      <!-- Filter Bar -->
+      <div class="filter-bar mb-10">
+        <div class="search-wrap">
+          <lucide-icon name="search" class="search-icon w-4 h-4"></lucide-icon>
+          <input type="text" placeholder="Search by name or email…" (input)="searchQuery.set($any($event.target).value)" class="search-input" />
+        </div>
+        <select class="filter-select"><option>All Status</option><option>Active</option><option>Inactive</option></select>
+        <select [value]="selectedRoleFilter()" (change)="selectedRoleFilter.set($any($event.target).value)" class="filter-select">
+          <option>All Roles</option><option>USER</option><option>FARMER</option><option>DISTRIBUTOR</option><option>ADMIN</option>
+        </select>
+      </div>
+
+      <!-- Users Table Card -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <div class="table-header-left">
+            <div class="table-icon"><lucide-icon name="users" class="w-4 h-4"></lucide-icon></div>
+            <div>
+              <div class="table-title">Verified Nodes</div>
+              <div class="table-count tracking-wider mt-px">{{ filteredUsers().length }} global records</div>
+            </div>
+          </div>
+          <button class="btn-export">Export CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>User</th><th>Role</th><th class="text-center">Status</th><th>Joined</th><th class="text-right">Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of filteredUsers()">
+                <td>
+                  <div class="user-cell">
+                    <div class="avatar">
+                      <img *ngIf="u.profileImageUrl" [src]="u.profileImageUrl" alt="">
+                      <span *ngIf="!u.profileImageUrl">{{ u.name?.[0] || 'U' }}</span>
+                    </div>
+                    <div><div class="user-name">{{ u.name || 'Anonymous User' }}</div><div class="user-email">{{ u.email }}</div></div>
+                  </div>
+                </td>
+                <td><span class="role-badge">{{ u.role }}</span></td>
+                <td class="text-center">
+                  <span *ngIf="!u.blocked && (!u.blockedUntil || !isAfterNow(u.blockedUntil))" class="status-badge active"><span class="status-dot active"></span> Active</span>
+                  <span *ngIf="u.blocked || (u.blockedUntil && isAfterNow(u.blockedUntil))" class="status-badge blocked"><span class="status-dot blocked"></span> Blocked</span>
+                </td>
+                <td><span class="date-text">{{ (u.createdAt | date:'MMM dd, yyyy') || 'Synchronized Today' }}</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <button (click)="toggleBlock(u)" [title]="u.blocked ? 'Unblock' : 'Block'" class="action-btn" [class.unblock]="u.blocked" [class.block]="!u.blocked">
+                      <lucide-icon [name]="u.blocked ? 'check' : 'alert-circle'" class="w-4 h-4"></lucide-icon>
+                    </button>
+                    <button (click)="deleteUser(u.id)" class="action-btn delete"><lucide-icon name="trash-2" class="w-4 h-4"></lucide-icon></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div *ngIf="filteredUsers().length === 0" class="empty-state">
+            <div class="empty-icon">🔍</div><p class="empty-text">No matching nodes found in the ledger.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── REPORTS ───── -->
+    <div *ngIf="activeTab() === 'REPORTS'" class="tab-panel animate-fade-in">
+      <div class="analytics-header-row mb-12">
+        <div>
+          <h2 class="header-title">Network Analytics</h2>
+          <p class="header-subtitle">Verified node flux and asset distribution across all protocols</p>
+        </div>
+        <div class="ledger-indicator">
+           <span class="pulse-dot"></span>
+           Stable Flux
+        </div>
+      </div>
+
+      <div class="reports-grid">
+        <!-- Distribution Analysis -->
+        <div class="analysis-card">
+          <div class="card-header">
+            <h3 class="card-title">Node Protocol Distribution</h3>
+            <span class="tag-status">Live Ledger</span>
+          </div>
+          <div class="chart-wrap">
+             <canvas baseChart [data]="orderChartConfig.data" [options]="orderChartConfig.options" [type]="'doughnut'"></canvas>
+             <div class="donut-center">
+                <span class="donut-value">{{ totalUsers() }}</span>
+                <span class="donut-label">Total Nodes</span>
+             </div>
+          </div>
+        </div>
+
+        <!-- Density Metrics -->
+        <div class="analysis-card">
+           <div class="card-header">
+             <h3 class="card-title">User Density Metrics</h3>
+             <span class="tag-status">Sync Verified</span>
+           </div>
+           <div class="chart-wrap">
+             <canvas baseChart [data]="volumeChartConfig.data" [options]="volumeChartConfig.options" [type]="'bar'"></canvas>
+           </div>
+        </div>
+      </div>
+
+      <!-- Financial / Performance Overview -->
+      <div class="analytics-card mt-12">
+        <div class="analytics-header mb-10">
+          <div>
+            <h3 class="analytics-title">Ledger Performance Flux</h3>
+            <p class="analytics-subtitle">Time-series data of platform interaction and user growth</p>
+          </div>
+          <button class="btn-export" (click)="refresh()">Sync Node</button>
+        </div>
+        <div class="chart-wrap h-[400px]">
+           <canvas baseChart [data]="revenueChartConfig.data" [options]="revenueChartConfig.options" [type]="'line'"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

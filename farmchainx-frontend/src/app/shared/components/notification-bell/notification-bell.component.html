@@ -1,0 +1,98 @@
+<div class="relative notification-bell">
+
+  <!-- 🔔 Bell -->
+  <button (click)="toggleDropdown()"
+    class="relative p-2.5 bg-slate-100 rounded-xl hover:bg-emerald-50 transition-colors group outline-none">
+    <svg class="w-6 h-6 text-slate-500 group-hover:text-emerald-700 transition-colors" fill="none" stroke="currentColor"
+      viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+      </path>
+    </svg>
+    <span *ngIf="unreadCount > 0"
+      class="absolute top-1.5 right-1.5 h-3 w-3 bg-red-500 rounded-full ring-2 ring-white animate-pulse">
+    </span>
+  </button>
+
+  <!-- Dropdown -->
+  <div *ngIf="showDropdown"
+    class="absolute right-0 mt-4 w-96 bg-white/80 backdrop-blur-2xl rounded-[2rem] shadow-2xl border border-white/50 z-50 overflow-hidden animate-fade-in-scale">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center px-6 py-5 border-b border-slate-100/50 bg-emerald-50/30">
+      <h3 class="text-sm font-black text-slate-900 tracking-widest uppercase">Notifications</h3>
+      <div class="flex items-center gap-3">
+        <button *ngIf="unreadCount > 0"
+          class="text-[10px] font-black text-emerald-600 uppercase tracking-widest hover:text-emerald-800 transition"
+          (click)="markAllAsRead()">
+          Clear All
+        </button>
+        <button (click)="close()" class="p-1 hover:bg-white rounded-lg transition-colors">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-h-[400px] overflow-y-auto custom-scrollbar">
+      <!-- Loading -->
+      <div *ngIf="loading" class="p-10 text-center flex flex-col items-center gap-3">
+        <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Syncing...</span>
+      </div>
+
+      <!-- Empty -->
+      <div *ngIf="!loading && notifications.length === 0" class="p-16 text-center">
+        <div class="text-4xl mb-4 opacity-20">📭</div>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">Inbox Zero</p>
+      </div>
+
+      <!-- Notification list -->
+      <div *ngFor="let n of notifications"
+        class="p-5 border-b border-slate-50 last:border-0 hover:bg-emerald-50/30 cursor-pointer transition-colors relative"
+        [class.bg-emerald-50/10]="!n.read" (click)="handleNotificationClick(n)">
+
+        <div *ngIf="!n.read" class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-600"></div>
+
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-xl shrink-0">
+            {{ getIcon(n.notificationType) }}
+          </div>
+
+          <div class="flex-1">
+            <div class="flex justify-between items-start mb-1">
+              <h4 class="text-sm font-black text-slate-800 leading-tight pr-4">{{ n.title }}</h4>
+              <button class="p-1 text-slate-300 hover:text-red-500 transition-colors shrink-0"
+                (click)="delete(n, $event)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                  </path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-xs font-medium text-slate-500 leading-relaxed">{{ n.message }}</p>
+
+            <div class="flex justify-between items-center mt-3">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{{ n.createdAt |
+                date:'shortTime' }}</span>
+              <button *ngIf="!n.read" (click)="markAsRead(n, $event)"
+                class="text-[10px] font-black text-emerald-600 uppercase tracking-widest hover:underline">
+                Mark Read
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 bg-slate-50 border-t border-slate-100 text-center">
+      <button
+        class="text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-emerald-700 transition">View
+        All Notifications</button>
+    </div>
+  </div>
+</div>

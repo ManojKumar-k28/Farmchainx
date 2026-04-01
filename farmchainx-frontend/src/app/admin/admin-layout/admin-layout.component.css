@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap');
+
+:host {
+  display: block;
+  height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --sidebar-width: 280px;
+  --header-height: 72px;
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT ROOT
+───────────────────────────────────────── */
+.layout-root {
+  display: flex;
+  height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────
+   SIDEBAR (RESPONSIVE)
+───────────────────────────────────────── */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  flex-shrink: 0;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  background: #fff;
+  border-right: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.collapsed .admin-sidebar {
+  width: 80px;
+}
+
+/* MOBILE SIDEBAR */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -100%; /* Hidden by default on mobile */
+    top: 0;
+    box-shadow: 20px 0 60px rgba(0,0,0,0.1);
+  }
+
+  .mobile-open .admin-sidebar {
+    left: 0;
+  }
+}
+
+/* MOBILE OVERLAY */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ─────────────────────────────────────────
+   MAIN WRAPPER & HEADER
+───────────────────────────────────────── */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  position: relative;
+}
+
+.top-bar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+  flex-shrink: 0;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  z-index: 900;
+}
+
+/* Mobile Header Adjustment */
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 0 20px;
+    height: 64px;
+  }
+}
+
+.header-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.menu-toggle:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+/* ─────────────────────────────────────────
+   CONTENT AREA (RESPONSIVE)
+───────────────────────────────────────── */
+.content-view {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f8fafc;
+  padding-bottom: 40px;
+}
+
+/* CUSTOM SCROLLBAR (PREMIUM) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* ─────────────────────────────────────────
+   TV & LARGE SCREENS
+───────────────────────────────────────── */
+@media (min-width: 2560px) {
+  .layout-root {
+    --sidebar-width: 360px;
+  }
+  .top-bar {
+    height: 96px;
+    padding: 0 80px;
+  }
+  .content-view {
+    padding: 60px 80px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   UTILITIES
+───────────────────────────────────────── */
+.lg\:hidden { display: none; }
+.sm\:flex { display: flex; }
+.hidden { display: none; }
+
+@media (max-width: 1024px) {
+  .lg\:hidden { display: flex; }
+}
+
+@media (max-width: 640px) {
+  .sm\:flex { display: none; }
+}
